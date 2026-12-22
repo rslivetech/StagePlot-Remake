@@ -35,7 +35,7 @@ jobs:
       - name: Install Pillow
         run: pip install --no-cache-dir pillow
 
-      - name: Build static gallery & WebP thumbnails
+      - name: Build static gallery, thumbnails & draw.io libraries
         run: |
           python .github/scripts/build_pages.py \
             --remake-dir remake \
