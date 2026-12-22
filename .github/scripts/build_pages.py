@@ -225,6 +225,57 @@ def render_category_preview(images: list, out_path: Path, resampling) -> None:
     canvas.save(out_path, format="PNG", compress_level=6)
 
 
+def generate_og_image(remake_dir: Path, out_path: Path) -> None:
+    """Render a 1200x630 Warm Rigor Open Graph collage card with zero font dependencies."""
+    from PIL import Image, ImageDraw
+
+    resampling = getattr(Image, "Resampling", Image).LANCZOS
+    w, h = 1200, 630
+    bg = Image.new("RGBA", (w, h), (250, 247, 241, 255))  # #FAF7F1 cold-press paper
+    draw = ImageDraw.Draw(bg)
+
+    # Subtle Warm Rigor hairline border & cobalt/terracotta accent bar
+    draw.rectangle((0, 0, w, 10), fill=(22, 70, 148, 255))        # #164694 cobalt
+    draw.rectangle((w - 220, 0, w, 10), fill=(200, 90, 63, 255))  # #C85A3F terracotta
+    draw.rounded_rectangle((36, 36, w - 36, h - 36), radius=24, outline=(26, 34, 48, 24), width=2)
+
+    featured_cats = [
+        "agt", "egt", "bass", "drum",
+        "keyborad", "synth", "device", "monitor",
+        "mic", "speaker", "piano", "percussion",
+    ]
+    samples: list[Path] = []
+    for cat in featured_cats:
+        cat_dir = remake_dir / cat
+        if not cat_dir.is_dir():
+            continue
+        pngs = sorted(cat_dir.glob("*.png"), key=lambda p: p.name.lower())
+        if pngs:
+            # Pick a visually balanced middle asset from each category
+            samples.append(pngs[len(pngs) // 2])
+
+    cols, rows = 4, 3
+    mx, my = 80, 64
+    gx, gy = 30, 24
+    cell_w = (w - 2 * mx - (cols - 1) * gx) // cols
+    cell_h = (h - 2 * my - (rows - 1) * gy) // rows
+
+    for i, png in enumerate(samples[: cols * rows]):
+        r, c = divmod(i, cols)
+        x0 = mx + c * (cell_w + gx)
+        y0 = my + r * (cell_h + gy)
+        draw.rounded_rectangle((x0, y0, x0 + cell_w, y0 + cell_h), radius=16, fill=(255, 253, 249, 255), outline=(26, 34, 48, 20), width=1)
+        with Image.open(png) as src:
+            tile = src.convert("RGBA")
+            tile.thumbnail((cell_w - 28, cell_h - 24), resampling)
+            px = x0 + (cell_w - tile.width) // 2
+            py = y0 + (cell_h - tile.height) // 2
+            bg.alpha_composite(tile, (px, py))
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    bg.convert("RGB").save(out_path, format="PNG", compress_level=6)
+
+
 def generate_thumbs_and_drawio(
     remake_dir: Path,
     thumbs_dir: Path,
@@ -363,11 +414,25 @@ def main() -> None:
         flush=True,
     )
 
-    # Write drawio-config.json for desktop Extras -> Configuration sync
+    # Write drawio-config.json for Settings -> Configuration sync
     manifest = build_manifest(args.remake_dir, use_thumbs=True)
     _, config_obj = build_drawio_urls(manifest["categories"], args.base_url)
     (drawio_dir / "drawio-config.json").write_text(
         json.dumps(config_obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+
+    # Generate Open Graph preview card + static SEO files (robots.txt & sitemap.xml)
+    generate_og_image(args.remake_dir, out_dir / "og-image.png")
+    canonical = args.base_url.rstrip("/") + "/"
+    (out_dir / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\nSitemap: {canonical}sitemap.xml\n", encoding="utf-8"
+    )
+    (out_dir / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"  <url>\n    <loc>{canonical}</loc>\n  </url>\n"
+        "</urlset>\n",
+        encoding="utf-8",
     )
 
     # Copy full-resolution remake/ PNGs for lightbox view and direct download
