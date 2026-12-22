@@ -65,9 +65,10 @@ Click the link below to open **app.diagrams.net** with all **29 collapsible cate
 
 Add all 29 categories permanently under a dedicated **`StagePlot-Remake`** group inside **More Shapes**, automatically synced with the latest published libraries on GitHub Pages (works in both draw.io Desktop and Web):
 
-1. Open **draw.io** and go to **Settings → Configuration...** (**Extras → Configuration...** in older versions).
-2. Paste the JSON from **[`drawio-config.json`](https://rslivetech.github.io/StagePlot-Remake/drawio/drawio-config.json)** (or expand the copyable block below). *If you already have custom settings, merge the `"libraries"` entry instead of replacing your existing config.*
-3. Click **Apply**, reload/restart draw.io, then click **+ More Shapes...** at the bottom of the left sidebar and check the categories you need under **`StagePlot-Remake`**.
+1. Open **draw.io** and go to **Settings → Configuration...**.
+2. In the top-right **View** dropdown, switch from `Editor` to **`JSON`**.
+3. **Select all and replace the default `{}`** with the JSON from **[`drawio-config.json`](https://rslivetech.github.io/StagePlot-Remake/drawio/drawio-config.json)** (or expand the copyable block below). *If you already have custom settings instead of an empty `{}`, merge the `"libraries"` field into your existing JSON.*
+4. Click **Apply**, reload/restart draw.io, then click **+ More Shapes...** at the bottom of the left sidebar and check the categories you need under **`StagePlot-Remake`**.
 
 <details>
 <summary>Show copyable <code>drawio-config.json</code></summary>
