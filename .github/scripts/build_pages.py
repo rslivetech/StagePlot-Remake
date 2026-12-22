@@ -59,6 +59,11 @@ def clean_title(stem: str) -> str:
     return re.sub(r"_online$", "", stem)
 
 
+def library_filename(en_name: str) -> str:
+    slug = re.sub(r"[^A-Za-z0-9]+", "-", en_name).strip("-")
+    return f"{slug}.xml"
+
+
 def canvas_dimensions(width: int, height: int, max_dim: int = DEFAULT_CANVAS_MAX) -> tuple[int, int]:
     if width <= 0 or height <= 0:
         return (max_dim, max_dim)
@@ -79,7 +84,7 @@ def build_drawio_urls(categories: list[dict], base_url: str = PAGES_BASE_URL) ->
     clibs_parts = []
     entries = []
     for cat in categories:
-        filename = f"{cat['en']}.xml"
+        filename = library_filename(cat["en"])
         raw_url = f"{base_url.rstrip('/')}/drawio/{quote(filename)}"
         clibs_parts.append(f"U{quote(raw_url, safe='')}")
         entries.append({
@@ -225,7 +230,7 @@ def generate_thumbs_and_drawio(
             entries = [r[1] for r in results]
 
             payload = json.dumps(entries, ensure_ascii=False, separators=(",", ":"))
-            (drawio_dir / f"{en_name}.xml").write_text(
+            (drawio_dir / library_filename(en_name)).write_text(
                 f"<mxlibrary>{payload}</mxlibrary>\n", encoding="utf-8"
             )
             thumb_total += len(pngs)

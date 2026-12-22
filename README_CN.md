@@ -57,7 +57,7 @@
 
 点击下方链接即可直接打开 **app.diagrams.net**，无需下载文件，自动从 GitHub Pages 加载全部 **29 个可折叠分类面板**：
 
-**[在 draw.io 中一键打开全部 29 个分类 →](https://app.diagrams.net/?clibs=Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FAcoustic%2520Guitar.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FArtists%2520and%2520Musicians.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FBass%2520and%2520Amps.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FChoir%2520and%2520Risers.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FDevices%2520and%2520FX.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FDJ%2520Gear.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FDrums%2520and%2520Kits.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FElectric%2520Guitar%2520and%2520Amps.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FStage%2520Equipment%2520and%2520Racks.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FGuitar%2520Stands.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FIO%252C%2520Cables%2520and%2520Connectors.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FKeyboards%2520and%2520Organs.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FMicrophones.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FMic%2520Stands.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FStage%2520Monitors%2520and%2520IEM.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FMusic%2520Stands.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FEffect%2520Pedals.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FPercussion.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FPianos.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FPlucked%2520Strings.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FPower%2520and%2520Distro.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FSaxophones.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FSeats%2520and%2520Stools.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FSingers.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FPA%2520Speakers.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FBowed%2520Strings.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FSynthesizers.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FTables%2520and%2520Platforms.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FWind%2520Instruments.xml)**
+**[在 draw.io 中一键打开全部 29 个分类 →](https://app.diagrams.net/?clibs=Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FAcoustic-Guitar.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FArtists-and-Musicians.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FBass-and-Amps.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FChoir-and-Risers.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FDevices-and-FX.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FDJ-Gear.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FDrums-and-Kits.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FElectric-Guitar-and-Amps.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FStage-Equipment-and-Racks.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FGuitar-Stands.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FIO-Cables-and-Connectors.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FKeyboards-and-Organs.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FMicrophones.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FMic-Stands.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FStage-Monitors-and-IEM.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FMusic-Stands.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FEffect-Pedals.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FPercussion.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FPianos.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FPlucked-Strings.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FPower-and-Distro.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FSaxophones.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FSeats-and-Stools.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FSingers.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FPA-Speakers.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FBowed-Strings.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FSynthesizers.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FTables-and-Platforms.xml;Uhttps%3A%2F%2Frslivetech.github.io%2FStagePlot-Remake%2Fdrawio%2FWind-Instruments.xml)**
 
 *提示：你也可以在 **[在线预览图库](https://rslivetech.github.io/StagePlot-Remake/)** 中一键打开该链接，或直接复制桌面端配置 JSON。*
 
@@ -90,7 +90,7 @@
               "title": {
                 "main": "Acoustic Guitar"
               },
-              "url": "https://rslivetech.github.io/StagePlot-Remake/drawio/Acoustic%20Guitar.xml"
+              "url": "https://rslivetech.github.io/StagePlot-Remake/drawio/Acoustic-Guitar.xml"
             }
           ]
         },
@@ -104,7 +104,7 @@
               "title": {
                 "main": "Artists and Musicians"
               },
-              "url": "https://rslivetech.github.io/StagePlot-Remake/drawio/Artists%20and%20Musicians.xml"
+              "url": "https://rslivetech.github.io/StagePlot-Remake/drawio/Artists-and-Musicians.xml"
             }
           ]
         },
@@ -118,7 +118,7 @@
               "title": {
                 "main": "Bass and Amps"
               },
-              "url": "https://rslivetech.github.io/StagePlot-Remake/drawio/Bass%20and%20Amps.xml"
+              "url": "https://rslivetech.github.io/StagePlot-Remake/drawio/Bass-and-Amps.xml"
             }
           ]
         },
@@ -132,7 +132,7 @@
               "title": {
                 "main": "Choir and Risers"
               },
-              "url": "https://rslivetech.github.io/StagePlot-Remake/drawio/Choir%20and%20Risers.xml"
+              "url": "https://rslivetech.github.io/StagePlot-Remake/drawio/Choir-and-Risers.xml"
             }
           ]
         },
@@ -146,7 +146,7 @@
               "title": {
                 "main": "Devices and FX"
               },
-              "url": "https://rslivetech.github.io/StagePlot-Remake/drawio/Devices%20and%20FX.xml"
+              "url": "https://rslivetech.github.io/StagePlot-Remake/drawio/Devices-and-FX.xml"
             }
           ]
         },
@@ -160,7 +160,7 @@
               "title": {
                 "main": "DJ Gear"
               },
-              "url": "https://rslivetech.github.io/StagePlot-Remake/drawio/DJ%20Gear.xml"
+              "url": "https://rslivetech.github.io/StagePlot-Remake/drawio/DJ-Gear.xml"
             }
           ]
         },
@@ -174,7 +174,7 @@
               "title": {
                 "main": "Drums and Kits"
               },
-              "url": "https://rslivetech.github.io/StagePlot-Remake/drawio/Drums%20and%20Kits.xml"
+              "url": "https://rslivetech.github.io/StagePlot-Remake/drawio/Drums-and-Kits.xml"
             }
           ]
         },
@@ -188,7 +188,7 @@
               "title": {
                 "main": "Electric Guitar and Amps"
               },
-              "url": "https://rslivetech.github.io/StagePlot-Remake/drawio/Electric%20Guitar%20and%20Amps.xml"
+              "url": "https://rslivetech.github.io/StagePlot-Remake/drawio/Electric-Guitar-and-Amps.xml"
             }
           ]
         },
@@ -202,7 +202,7 @@
               "title": {
                 "main": "Stage Equipment and Racks"
               },
-              "url": "https://rslivetech.github.io/StagePlot-Remake/drawio/Stage%20Equipment%20and%20Racks.xml"
+              "url": "https://rslivetech.github.io/StagePlot-Remake/drawio/Stage-Equipment-and-Racks.xml"
             }
           ]
         },
@@ -216,7 +216,7 @@
               "title": {
                 "main": "Guitar Stands"
               },
-              "url": "https://rslivetech.github.io/StagePlot-Remake/drawio/Guitar%20Stands.xml"
+              "url": "https://rslivetech.github.io/StagePlot-Remake/drawio/Guitar-Stands.xml"
             }
           ]
         },
@@ -230,7 +230,7 @@
               "title": {
                 "main": "IO, Cables and Connectors"
               },
-              "url": "https://rslivetech.github.io/StagePlot-Remake/drawio/IO%2C%20Cables%20and%20Connectors.xml"
+              "url": "https://rslivetech.github.io/StagePlot-Remake/drawio/IO-Cables-and-Connectors.xml"
             }
           ]
         },
@@ -244,7 +244,7 @@
               "title": {
                 "main": "Keyboards and Organs"
               },
-              "url": "https://rslivetech.github.io/StagePlot-Remake/drawio/Keyboards%20and%20Organs.xml"
+              "url": "https://rslivetech.github.io/StagePlot-Remake/drawio/Keyboards-and-Organs.xml"
             }
           ]
         },
@@ -272,7 +272,7 @@
               "title": {
                 "main": "Mic Stands"
               },
-              "url": "https://rslivetech.github.io/StagePlot-Remake/drawio/Mic%20Stands.xml"
+              "url": "https://rslivetech.github.io/StagePlot-Remake/drawio/Mic-Stands.xml"
             }
           ]
         },
@@ -286,7 +286,7 @@
               "title": {
                 "main": "Stage Monitors and IEM"
               },
-              "url": "https://rslivetech.github.io/StagePlot-Remake/drawio/Stage%20Monitors%20and%20IEM.xml"
+              "url": "https://rslivetech.github.io/StagePlot-Remake/drawio/Stage-Monitors-and-IEM.xml"
             }
           ]
         },
@@ -300,7 +300,7 @@
               "title": {
                 "main": "Music Stands"
               },
-              "url": "https://rslivetech.github.io/StagePlot-Remake/drawio/Music%20Stands.xml"
+              "url": "https://rslivetech.github.io/StagePlot-Remake/drawio/Music-Stands.xml"
             }
           ]
         },
@@ -314,7 +314,7 @@
               "title": {
                 "main": "Effect Pedals"
               },
-              "url": "https://rslivetech.github.io/StagePlot-Remake/drawio/Effect%20Pedals.xml"
+              "url": "https://rslivetech.github.io/StagePlot-Remake/drawio/Effect-Pedals.xml"
             }
           ]
         },
@@ -356,7 +356,7 @@
               "title": {
                 "main": "Plucked Strings"
               },
-              "url": "https://rslivetech.github.io/StagePlot-Remake/drawio/Plucked%20Strings.xml"
+              "url": "https://rslivetech.github.io/StagePlot-Remake/drawio/Plucked-Strings.xml"
             }
           ]
         },
@@ -370,7 +370,7 @@
               "title": {
                 "main": "Power and Distro"
               },
-              "url": "https://rslivetech.github.io/StagePlot-Remake/drawio/Power%20and%20Distro.xml"
+              "url": "https://rslivetech.github.io/StagePlot-Remake/drawio/Power-and-Distro.xml"
             }
           ]
         },
@@ -398,7 +398,7 @@
               "title": {
                 "main": "Seats and Stools"
               },
-              "url": "https://rslivetech.github.io/StagePlot-Remake/drawio/Seats%20and%20Stools.xml"
+              "url": "https://rslivetech.github.io/StagePlot-Remake/drawio/Seats-and-Stools.xml"
             }
           ]
         },
@@ -426,7 +426,7 @@
               "title": {
                 "main": "PA Speakers"
               },
-              "url": "https://rslivetech.github.io/StagePlot-Remake/drawio/PA%20Speakers.xml"
+              "url": "https://rslivetech.github.io/StagePlot-Remake/drawio/PA-Speakers.xml"
             }
           ]
         },
@@ -440,7 +440,7 @@
               "title": {
                 "main": "Bowed Strings"
               },
-              "url": "https://rslivetech.github.io/StagePlot-Remake/drawio/Bowed%20Strings.xml"
+              "url": "https://rslivetech.github.io/StagePlot-Remake/drawio/Bowed-Strings.xml"
             }
           ]
         },
@@ -468,7 +468,7 @@
               "title": {
                 "main": "Tables and Platforms"
               },
-              "url": "https://rslivetech.github.io/StagePlot-Remake/drawio/Tables%20and%20Platforms.xml"
+              "url": "https://rslivetech.github.io/StagePlot-Remake/drawio/Tables-and-Platforms.xml"
             }
           ]
         },
@@ -482,7 +482,7 @@
               "title": {
                 "main": "Wind Instruments"
               },
-              "url": "https://rslivetech.github.io/StagePlot-Remake/drawio/Wind%20Instruments.xml"
+              "url": "https://rslivetech.github.io/StagePlot-Remake/drawio/Wind-Instruments.xml"
             }
           ]
         }

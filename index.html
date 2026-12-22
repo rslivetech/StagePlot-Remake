@@ -1463,9 +1463,13 @@
       const PAGES_BASE_URL = (manifest.pagesBaseUrl || 'https://rslivetech.github.io/StagePlot-Remake').replace(/\/+$/, '');
       const catMap = Object.fromEntries(manifest.categories.map((c) => [c.id, c]));
 
+      function libraryFilename(enName) {
+        return enName.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '') + '.xml';
+      }
+
       function getClibsUrl() {
         const parts = manifest.categories.map((c) => {
-          const rawUrl = `${PAGES_BASE_URL}/drawio/${encodeURIComponent(c.en + '.xml')}`;
+          const rawUrl = `${PAGES_BASE_URL}/drawio/${libraryFilename(c.en)}`;
           return `U${encodeURIComponent(rawUrl)}`;
         });
         return `https://app.diagrams.net/?clibs=${parts.join(';')}`;
@@ -1476,7 +1480,7 @@
           libraries: [{
             title: { main: 'StagePlot-Remake' },
             entries: manifest.categories.map((c) => {
-              const rawUrl = `${PAGES_BASE_URL}/drawio/${encodeURIComponent(c.en + '.xml')}`;
+              const rawUrl = `${PAGES_BASE_URL}/drawio/${libraryFilename(c.en)}`;
               return {
                 id: `stageplot.${c.id}`,
                 title: { main: c.en },
