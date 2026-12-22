@@ -203,7 +203,7 @@ def build_readme(version: str, fmt: str, max_px: int, cat_count: int, asset_coun
         "How to import into draw.io (diagrams.net):\n"
         "1. Open draw.io (web or desktop).\n"
         "2. Go to File -> Open Library -> Device.\n"
-        "3. Select any category .xml file (or StagePlot-Remake-All.xml).\n\n"
+        "3. Select any category .xml file (or All-StagePlot-Remake.xml).\n\n"
         "License: MIT License (commercial use permitted).\n"
     )
 
@@ -262,6 +262,7 @@ def main() -> None:
     webp_files: list[Path] = []
     png_files: list[Path] = []
     all_webp_entries: list[dict] = []
+    all_png_entries: list[dict] = []
     cat_count = 0
     total_assets = 0
 
@@ -289,6 +290,7 @@ def main() -> None:
 
             if build_png:
                 png_entries = [r[2] for r in results if r[2] is not None]
+                all_png_entries.extend(png_entries)
                 p_xml = png_lib_dir / f"{display}.xml"
                 write_mxlibrary(png_entries, p_xml)
                 png_files.append(p_xml)
@@ -296,9 +298,9 @@ def main() -> None:
             print(f"  [{cat_count:02d}] {display}: {len(pngs)} assets ({time.monotonic() - t0:.1f}s)", flush=True)
 
     if all_webp_entries:
-        combined_xml = webp_lib_dir / "StagePlot-Remake-All.xml"
+        combined_xml = webp_lib_dir / "All-StagePlot-Remake.xml"
         write_mxlibrary(all_webp_entries, combined_xml)
-        webp_files.append(combined_xml)
+        webp_files.insert(0, combined_xml)
 
     webp_zip = out_dir / f"StagePlot-Remake-drawio-webp-{version}.zip"
     package_zip(
@@ -313,6 +315,10 @@ def main() -> None:
     )
 
     if build_png:
+        if all_png_entries:
+            combined_png_xml = png_lib_dir / "All-StagePlot-Remake.xml"
+            write_mxlibrary(all_png_entries, combined_png_xml)
+            png_files.insert(0, combined_png_xml)
         png_zip = out_dir / f"StagePlot-Remake-drawio-png-{version}.zip"
         package_zip(
             png_files,

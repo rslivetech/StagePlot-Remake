@@ -5,12 +5,16 @@
 > High-definition remastered and continuously expanded StagePlot image assets in tribute to the creator of StagePlotPro.  
 > Built and maintained by **[RS Live Technologies](https://rslive.tech/en/open-source)**.
 
+**[GitHub Repository](https://github.com/rslivetech/StagePlot-Remake)** · **[RS Live Open Source](https://rslive.tech/en/open-source)** · **[Online Gallery](https://rslivetech.github.io/StagePlot-Remake/)** · **[Latest Releases](https://github.com/rslivetech/StagePlot-Remake/releases/latest)**
+
 ---
 
 ## About RS Live Technologies
 
-This open-source asset library is produced and maintained by **[RS Live Technologies](https://rslive.tech/)** — *We make lives.*  
-Explore more open-source projects at **[rslive.tech/en/open-source](https://rslive.tech/en/open-source)** ([中文页](https://rslive.tech/zh-Hans/open-source)).
+This open-source asset library is produced and maintained by **[RS Live Technologies](https://rslive.tech/)** — *We make lives.*
+
+- **GitHub Repository**: [github.com/rslivetech/StagePlot-Remake](https://github.com/rslivetech/StagePlot-Remake)
+- **RS Live Open Source**: [rslive.tech/en/open-source](https://rslive.tech/en/open-source) ([中文页](https://rslive.tech/zh-Hans/open-source))
 
 ---
 
@@ -50,8 +54,8 @@ Every new tag push automatically triggers GitHub Actions to package all assets i
 ### How to Import
 
 1. Open the **[Releases](https://github.com/rslivetech/StagePlot-Remake/releases/latest)** page and download the latest `.zip` archive:
-   - `StagePlot-Remake-drawio-webp-<tag>.zip` — crisp 512px WebP libraries (lightweight & fast; includes 29 category `.xml` files and `StagePlot-Remake-All.xml`).
-   - `StagePlot-Remake-drawio-png-<tag>.zip` — 384px transparent PNG libraries (maximum compatibility for PDF/SVG export and older viewers).
+   - `StagePlot-Remake-drawio-webp-<tag>.zip` — crisp 512px WebP libraries (lightweight & fast; includes 29 category `.xml` files and `All-StagePlot-Remake.xml`).
+   - `StagePlot-Remake-drawio-png-<tag>.zip` — 384px transparent PNG libraries (maximum compatibility for PDF/SVG export and older viewers; includes 29 category `.xml` files and `All-StagePlot-Remake.xml`).
 2. Extract the archive and open **draw.io** (web at [app.diagrams.net](https://app.diagrams.net) or desktop).
 3. Go to **File → Open Library → Device** and select the `.xml` library file(s) you need.
 

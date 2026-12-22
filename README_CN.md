@@ -5,12 +5,16 @@
 > 致敬与纪念 StagePlotPro 开发者，延续经典舞台平面图视觉风格的高清重制与现代扩充素材库。  
 > 本项目由 **[RS Live Technologies](https://rslive.tech/zh-Hans/open-source)** 制作并维护。
 
+**[GitHub 仓库](https://github.com/rslivetech/StagePlot-Remake)** · **[RS Live 开源主页](https://rslive.tech/zh-Hans/open-source)** · **[在线预览图库](https://rslivetech.github.io/StagePlot-Remake/)** · **[最新 Releases](https://github.com/rslivetech/StagePlot-Remake/releases/latest)**
+
 ---
 
 ## 关于 RS Live Technologies
 
-本开源素材库由 **[RS Live Technologies](https://rslive.tech/)** 制作并持续维护——*We make lives.*  
-欢迎访问 **[rslive.tech/zh-Hans/open-source](https://rslive.tech/zh-Hans/open-source)** 了解更多开源项目。
+本开源素材库由 **[RS Live Technologies](https://rslive.tech/)** 制作并持续维护——*We make lives.*
+
+- **GitHub 仓库**：[github.com/rslivetech/StagePlot-Remake](https://github.com/rslivetech/StagePlot-Remake)
+- **RS Live 开源主页**：[rslive.tech/zh-Hans/open-source](https://rslive.tech/zh-Hans/open-source)
 
 ---
 
@@ -50,8 +54,8 @@
 ### 导入步骤
 
 1. 前往 **[Releases](https://github.com/rslivetech/StagePlot-Remake/releases/latest)** 页面，下载最新版本的压缩包：
-   - `StagePlot-Remake-drawio-webp-<tag>.zip` — 512px 高清轻量 WebP 库（推荐，加载更快，含 29 个分类 `.xml` 与汇总库 `StagePlot-Remake-All.xml`）。
-   - `StagePlot-Remake-drawio-png-<tag>.zip` — 384px 透明 PNG 库（适合 PDF/SVG 导出及旧版环境，兼容性最佳）。
+   - `StagePlot-Remake-drawio-webp-<tag>.zip` — 512px 高清轻量 WebP 库（推荐，加载更快，含 29 个分类 `.xml` 与汇总库 `All-StagePlot-Remake.xml`）。
+   - `StagePlot-Remake-drawio-png-<tag>.zip` — 384px 透明 PNG 库（适合 PDF/SVG 导出及旧版环境，兼容性最佳，含 29 个分类 `.xml` 与汇总库 `All-StagePlot-Remake.xml`）。
 2. 解压后打开 **draw.io**（网页版 [app.diagrams.net](https://app.diagrams.net) 或桌面版）。
 3. 菜单栏选择 **文件 (File) → 打开库 (Open Library) → 设备 (Device)**，选择所需分类的 `.xml` 文件即可加载使用。
 
