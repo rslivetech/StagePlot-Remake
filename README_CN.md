@@ -65,7 +65,7 @@
 
 将全部 29 个分类永久添加到 draw.io 的 **更多图形 (More Shapes)** 菜单下的独立 **`StagePlot-Remake`** 分组中，并自动与 GitHub Pages 上最新发布的素材库保持同步（桌面版与网页版均适用）：
 
-1. 打开 **draw.io**，进入 **其他 (Extras) → 配置 (Configuration...)**（或 **设置 (Settings) → 配置 (Configuration...)**）。
+1. 打开 **draw.io**，进入 **设置 (Settings) → 配置 (Configuration...)**（旧版为 **其他 (Extras) → 配置 (Configuration...)**）。
 2. 复制并粘贴 **[`drawio-config.json`](https://rslivetech.github.io/StagePlot-Remake/drawio/drawio-config.json)** 的内容（或展开下方代码块直接复制）。*如果你已有其他自定义配置，请将 `"libraries"` 项合并到现有 JSON 中，避免覆盖原配置。*
 3. 点击 **应用 (Apply)** 并重启/刷新 draw.io，然后点击左侧栏底部的 **+ 更多图形 (+ More Shapes...)**，在 **`StagePlot-Remake`** 分组下勾选所需分类即可。
 
