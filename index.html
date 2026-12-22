@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-surface="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StagePlot-Remake — RS Live Technologies</title>
+  <meta name="description" content="High-definition remastered and continuously expanded StagePlot image assets in tribute to the creator of StagePlotPro. Made by RS Live Technologies." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='56' viewBox='0 0 64 56' fill='none'%3E%3Cpath d='M12.2 44.6C15.0 31.0 18.2 18.6 21.6 10.6C24.4 9.2 33.0 8.8 33.4 15.6C33.8 21.8 24.4 25.4 18.6 26.2C24.2 27.6 27.4 36.2 31.2 41.8C33.6 45.2 37.2 42.4 40.4 37.2' stroke='%231A2230' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M51.4 18.4C49.5 13.5 42.8 13.4 40.4 18.4C38.4 22.6 42.4 26.0 46.6 28.4C51.2 31.0 52.8 36.8 48.2 41.6C44.4 45.4 37.6 45.0 34.8 41.2' stroke='%23164694' stroke-width='3.0' stroke-linecap='round'/%3E%3Cpath d='M55.4 39.2C57.1 39.0 58.3 40.4 58.1 42.1C57.9 43.7 56.3 44.6 54.8 44.3C53.4 44.0 52.6 42.5 52.9 41.1C53.2 39.9 54.2 39.3 55.4 39.2Z' fill='%23C85A3F'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Light Mode · Cold-Press Paper (70/20/10) */
+      --paper: #FAF7F1;
+      --paper-warm: #F3EDE2;
+      --paper-linen: #ECE4D6;
+      --paper-card: #FFFDF9;
+      --canvas: #FAF7F1;
+      --surface: #FFFDF9;
+      --surface-soft: #F3EDE2;
+
+      /* Mineral Neutrals & Ink */
+      --ink: #1A2230;
+      --ink-2: #455061;
+      --ink-3: #6E7785;
+      --sage: #6E7F74;
+      --sandstone: #D6C7B2;
+      --ochre: #D6A463;
+
+      /* Signal Accents */
+      --cobalt: #164694;
+      --cobalt-soft: rgba(22, 70, 148, 0.09);
+      --terracotta: #C85A3F;
+      --terracotta-deep: #AD482F;
+      --terracotta-soft: rgba(200, 90, 63, 0.11);
+
+      /* Structure */
+      --hairline: rgba(26, 34, 48, 0.09);
+      --hairline-strong: rgba(26, 34, 48, 0.15);
+      --glass-bg: linear-gradient(135deg, rgba(255, 253, 249, 0.80) 0%, rgba(250, 247, 241, 0.62) 55%, rgba(244, 239, 230, 0.72) 100%);
+      --glass-border: rgba(255, 255, 255, 0.86);
+      --glass-shadow: 0 14px 38px -12px rgba(22, 70, 148, 0.14), inset 0 1.5px 1px rgba(255, 255, 255, 0.94);
+
+      /* Layout & Motion */
+      --container-max: 1440px;
+      --radius-frame: clamp(22px, 2.2vw, 30px);
+      --radius-card: 20px;
+      --radius-pill: 999px;
+      --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+
+      /* Logo tokens */
+      --logo-r: #1A2230;
+      --logo-s: #164694;
+      --logo-seal: #C85A3F;
+
+      /* Card transparency checker */
+      --checker-a: #F4EFE6;
+      --checker-b: #E7DFD1;
+    }
+
+    [data-theme="dark"] {
+      /* Dark Mode · FOH Stage & Hardware Chassis (Anti-Glare) */
+      --canvas: #121720;
+      --surface: #181C24;
+      --surface-soft: #202736;
+      --paper-card: #181C24;
+      --ink: #FAF7F1;
+      --ink-2: #C2CBD8;
+      --ink-3: #8691A3;
+      --sage: #8FA899;
+      --cobalt: #7CA6EC;
+      --cobalt-soft: rgba(124, 166, 236, 0.14);
+      --terracotta: #E37A5E;
+      --terracotta-deep: #CF6448;
+      --terracotta-soft: rgba(227, 122, 94, 0.16);
+      --hairline: rgba(250, 247, 241, 0.09);
+      --hairline-strong: rgba(250, 247, 241, 0.16);
+      --glass-bg: linear-gradient(135deg, rgba(24, 28, 36, 0.84) 0%, rgba(18, 23, 32, 0.72) 100%);
+      --glass-border: rgba(250, 247, 241, 0.12);
+      --glass-shadow: 0 18px 42px -14px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(250, 247, 241, 0.08);
+      --logo-r: #FAF7F1;
+      --logo-s: #7CA6EC;
+      --logo-seal: #E37A5E;
+      --checker-a: #181D27;
+      --checker-b: #222936;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.56;
+      transition: background 320ms var(--ease-editorial), color 320ms var(--ease-editorial);
+      min-height: 100vh;
+    }
+
+    /* Subtle cold-press paper grain */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .liquid-glass {
+      position: relative;
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(168%);
+      -webkit-backdrop-filter: blur(22px) saturate(168%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+    }
+
+    /* Page Shell */
+    .shell {
+      position: relative;
+      z-index: 1;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 clamp(12px, 2vw, 24px) 72px;
+    }
+
+    /* Three-State Floating Top Bar */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding: 14px 0 8px;
+    }
+    .nav-card {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 10px 16px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      transition: background 300ms var(--ease-editorial), border-color 300ms ease, box-shadow 300ms var(--ease-editorial), backdrop-filter 300ms ease;
+    }
+    .site-header:not(.is-scrolled) .nav-card {
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border: 1px solid transparent;
+      box-shadow: none;
+    }
+    .site-header.is-scrolled .nav-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(175%);
+      -webkit-backdrop-filter: blur(24px) saturate(175%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+    .brand-word {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .brand-divider {
+      width: 1px;
+      height: 14px;
+      background: var(--hairline-strong);
+      margin: 0 2px;
+    }
+    .brand-project {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11.5px;
+      color: var(--ink-2);
+      white-space: nowrap;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+    .seg-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-soft);
+      border: 1px solid var(--hairline);
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      font: 500 11.5px/1 'Inter', sans-serif;
+      padding: 6px 10px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 200ms ease, color 200ms ease;
+    }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--canvas);
+    }
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--ink-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 200ms ease, color 200ms ease, transform 240ms var(--ease-editorial);
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .icon-btn:hover {
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+      transform: translateY(-1px);
+    }
+    .nav-gh-link {
+      height: 34px;
+      padding: 0 13px;
+      border-radius: var(--radius-pill);
+      background: var(--ink);
+      color: var(--canvas);
+      font-size: 11.5px;
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background 220ms ease, transform 240ms var(--ease-editorial);
+    }
+    .nav-gh-link:hover {
+      background: var(--cobalt);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 680px) {
+      .brand-word, .brand-divider { display: none; }
+      .nav-gh-link span { display: none; }
+      .nav-gh-link { width: 34px; padding: 0; justify-content: center; }
+    }
+
+    /* Editorial Framed Hero (30px) */
+    .hero {
+      position: relative;
+      border-radius: var(--radius-frame);
+      border: 1px solid var(--hairline);
+      padding: clamp(28px, 4.5vw, 56px);
+      margin-top: 6px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 86% 84%, rgba(22, 70, 148, 0.19) 0%, transparent 48%),
+        radial-gradient(circle at 74% 26%, rgba(200, 90, 63, 0.13) 0%, transparent 42%),
+        radial-gradient(circle at 92% 48%, rgba(214, 164, 99, 0.22) 0%, transparent 46%),
+        radial-gradient(circle at 12% 18%, rgba(110, 127, 116, 0.10) 0%, transparent 44%),
+        var(--surface);
+      box-shadow: 0 24px 60px -30px rgba(26, 34, 48, 0.13);
+    }
+    [data-theme="dark"] .hero {
+      background:
+        radial-gradient(circle at 86% 82%, rgba(124, 166, 236, 0.22) 0%, transparent 48%),
+        radial-gradient(circle at 74% 22%, rgba(227, 122, 94, 0.15) 0%, transparent 42%),
+        radial-gradient(circle at 92% 46%, rgba(214, 164, 99, 0.12) 0%, transparent 44%),
+        var(--surface);
+      box-shadow: 0 26px 64px -28px rgba(0, 0, 0, 0.55);
+    }
+    /* Subtle geometric Bauhaus accents in bottom-right inspired by Moholy-Nagy */
+    .hero-motif {
+      position: absolute;
+      right: -24px;
+      bottom: -36px;
+      width: 340px;
+      height: 240px;
+      pointer-events: none;
+      opacity: 0.72;
+    }
+    @media (max-width: 780px) {
+      .hero-motif { opacity: 0.30; width: 220px; height: 160px; }
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+    }
+    .eyebrow {
+      margin: 0 0 12px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2.1rem, 4.6vw, 3.6rem);
+      font-weight: 400;
+      letter-spacing: -0.036em;
+      line-height: 1.06;
+    }
+    .hero h1 em {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      color: var(--cobalt);
+    }
+    .hero-lead {
+      margin: 16px 0 0;
+      max-width: 640px;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--ink-2);
+    }
+    .hero-lead a {
+      color: var(--cobalt);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(22, 70, 148, 0.30);
+      transition: border-color 200ms ease;
+    }
+    .hero-lead a:hover { border-color: var(--cobalt); }
+    [data-theme="dark"] .hero-lead a { border-bottom-color: rgba(124, 166, 236, 0.35); }
+
+    .hero-bottom {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      position: relative;
+      z-index: 1;
+    }
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .stat-pill {
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 253, 249, 0.65);
+      border: 1px solid var(--hairline);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-2);
+    }
+    [data-theme="dark"] .stat-pill { background: rgba(24, 28, 36, 0.65); }
+    .stat-pill strong { color: var(--ink); font-weight: 500; margin-right: 4px; }
+
+    /* Decoupled Split CTA */
+    .split-cta { display: inline-flex; align-items: center; gap: 8px; }
+    .split-cta-pill {
+      display: inline-flex;
+      align-items: center;
+      height: 46px;
+      padding: 0 20px;
+      border-radius: 14px;
+      background: var(--ink);
+      color: var(--canvas);
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: background 240ms ease, transform 320ms var(--ease-editorial);
+    }
+    .split-cta-pill:hover { background: var(--cobalt); transform: translateY(-1px); }
+    .split-cta-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--terracotta);
+      color: #FAF7F1;
+      text-decoration: none;
+      box-shadow: 0 10px 24px -8px rgba(200, 90, 63, 0.55);
+      transition: background 240ms ease, transform 320ms var(--ease-editorial);
+    }
+    .split-cta-arrow:hover { background: var(--terracotta-deep); transform: translate(1px, -1px); }
+
+    /* Workspace Layout: Sticky Sidebar + Main Gallery */
+    .workspace {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 256px minmax(0, 1fr);
+      gap: 26px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .workspace { grid-template-columns: 1fr; gap: 18px; }
+    }
+
+    /* Sticky Category Rail */
+    .sidebar {
+      position: sticky;
+      top: 84px;
+      border-radius: 22px;
+      padding: 16px 12px;
+      max-height: calc(100vh - 104px);
+      overflow-y: auto;
+    }
+    .sidebar::-webkit-scrollbar { width: 5px; }
+    .sidebar::-webkit-scrollbar-thumb { background: var(--hairline-strong); border-radius: 999px; }
+
+    .rail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 10px 10px;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 8px;
+    }
+    .rail-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+    }
+    .cat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .cat-btn {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      font: 400 12.5px/1.3 'Inter', -apple-system, 'PingFang SC', sans-serif;
+      padding: 7px 10px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+      transition: background 180ms ease, color 180ms ease;
+    }
+    .cat-btn:hover { background: var(--cobalt-soft); color: var(--cobalt); }
+    .cat-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--canvas);
+      font-weight: 500;
+    }
+    .cat-count {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10.5px;
+      font-variant-numeric: tabular-nums;
+      opacity: 0.65;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 1024px) {
+      .sidebar {
+        position: static;
+        max-height: none;
+        padding: 12px;
+      }
+      .cat-list {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        gap: 6px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .cat-btn {
+        width: auto;
+        white-space: nowrap;
+        border: 1px solid var(--hairline);
+        background: var(--surface);
+        border-radius: var(--radius-pill);
+        padding: 7px 12px;
+      }
+    }
+
+    /* Controls Bar */
+    .gallery-col { min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+    .controls {
+      border-radius: 20px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 12px 30px -22px rgba(26, 34, 48, 0.12);
+    }
+    .search-wrap {
+      position: relative;
+      flex: 1 1 240px;
+      min-width: 0;
+    }
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-3);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      height: 38px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--hairline);
+      background: var(--canvas);
+      color: var(--ink);
+      font: 400 13px/1 'Inter', -apple-system, 'PingFang SC', sans-serif;
+      padding: 0 36px 0 36px;
+      outline: none;
+      transition: border-color 200ms ease, box-shadow 200ms ease;
+    }
+    .search-input:focus {
+      border-color: var(--cobalt);
+      box-shadow: 0 0 0 3px var(--cobalt-soft);
+    }
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--ink-3);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+    .search-clear.visible { display: inline-flex; }
+    .search-clear:hover { color: var(--terracotta); background: var(--terracotta-soft); }
+
+    .ctrl-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .sort-select {
+      height: 34px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--hairline);
+      background: var(--surface-soft);
+      color: var(--ink-2);
+      font: 500 11.5px/1 'Inter', sans-serif;
+      padding: 0 12px;
+      cursor: pointer;
+      outline: none;
+    }
+    .results-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 0 4px;
+    }
+    .results-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+    .results-title em {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      color: var(--cobalt);
+    }
+    .results-count {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11.5px;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-3);
+    }
+
+    /* Asset Grid */
+    .asset-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(192px, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 520px) {
+      .asset-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    }
+
+    .asset-card {
+      border-radius: var(--radius-card);
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      cursor: pointer;
+      text-align: left;
+      color: inherit;
+      transition: transform 320ms var(--ease-editorial), border-color 220ms ease, box-shadow 320ms var(--ease-editorial);
+      box-shadow: 0 10px 26px -22px rgba(26, 34, 48, 0.14);
+    }
+    .asset-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(22, 70, 148, 0.34);
+      box-shadow: 0 18px 36px -20px rgba(22, 70, 148, 0.18);
+    }
+    [data-theme="dark"] .asset-card:hover {
+      border-color: rgba(124, 166, 236, 0.42);
+      box-shadow: 0 20px 38px -18px rgba(0, 0, 0, 0.6);
+    }
+    .asset-stage {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 13px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+      transition: background 240ms ease;
+    }
+    [data-surface="paper"] .asset-stage { background: #FAF7F1; }
+    [data-surface="dark"] .asset-stage { background: #121720; }
+    [data-surface="checker"] .asset-stage {
+      background-color: var(--checker-a);
+      background-image:
+        linear-gradient(45deg, var(--checker-b) 25%, transparent 25%),
+        linear-gradient(-45deg, var(--checker-b) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, var(--checker-b) 75%),
+        linear-gradient(-45deg, transparent 75%, var(--checker-b) 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    }
+
+    .asset-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      transition: transform 360ms var(--ease-editorial);
+    }
+    .asset-card:hover .asset-stage img { transform: scale(1.045); }
+
+    .asset-info {
+      padding: 0 4px 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+    .asset-name {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .asset-sub {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-3);
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .asset-sub span:first-child { overflow: hidden; text-overflow: ellipsis; }
+
+    /* Empty State */
+    .empty-state {
+      border-radius: 22px;
+      border: 1px dashed var(--hairline-strong);
+      padding: 54px 20px;
+      text-align: center;
+      color: var(--ink-3);
+      display: none;
+    }
+    .empty-state.visible { display: block; }
+    .empty-state strong { display: block; color: var(--ink); font-size: 15px; margin-bottom: 6px; font-weight: 500; }
+
+    /* Lightbox Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(18, 23, 32, 0.52);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(12px, 3vw, 32px);
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 980px;
+      max-height: calc(100vh - 36px);
+      border-radius: 26px;
+      background: var(--surface);
+      border: 1px solid var(--hairline-strong);
+      box-shadow: 0 36px 80px -24px rgba(10, 14, 22, 0.52);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.9fr);
+      overflow: hidden;
+    }
+    @media (max-width: 820px) {
+      .modal-card { grid-template-columns: 1fr; overflow-y: auto; }
+    }
+
+    .modal-stage-wrap {
+      position: relative;
+      min-height: 320px;
+      max-height: 76vh;
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid var(--hairline);
+    }
+    @media (max-width: 820px) {
+      .modal-stage-wrap { border-right: none; border-bottom: 1px solid var(--hairline); min-height: 260px; }
+    }
+    .modal-stage-wrap[data-surface="paper"] { background: #FAF7F1; }
+    .modal-stage-wrap[data-surface="dark"] { background: #121720; }
+    .modal-stage-wrap[data-surface="checker"] {
+      background-color: var(--checker-a);
+      background-image:
+        linear-gradient(45deg, var(--checker-b) 25%, transparent 25%),
+        linear-gradient(-45deg, var(--checker-b) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, var(--checker-b) 75%),
+        linear-gradient(-45deg, transparent 75%, var(--checker-b) 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+    }
+    .modal-stage-wrap img {
+      max-width: 100%;
+      max-height: 62vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .modal-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline-strong);
+      background: rgba(255, 253, 249, 0.86);
+      color: #1A2230;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      transition: background 180ms ease, transform 200ms var(--ease-editorial);
+    }
+    .modal-nav-btn:hover { background: #FFFFFF; transform: translateY(-50%) scale(1.06); }
+    .modal-prev { left: 12px; }
+    .modal-next { right: 12px; }
+
+    .modal-side {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      overflow-y: auto;
+    }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .modal-cat {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+    }
+    .modal-title {
+      margin: 4px 0 0;
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      word-break: break-word;
+    }
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      background: var(--surface-soft);
+      color: var(--ink-2);
+      cursor: pointer;
+      font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .modal-close:hover { color: var(--terracotta); border-color: var(--terracotta); }
+
+    .meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    .meta-table td {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .meta-table td:first-child { color: var(--ink-3); width: 92px; }
+    .meta-table td:last-child {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      word-break: break-all;
+      text-align: right;
+    }
+
+    .modal-actions { display: flex; flex-direction: column; gap: 8px; }
+    .btn-primary {
+      height: 42px;
+      border-radius: 12px;
+      background: var(--ink);
+      color: var(--canvas);
+      border: none;
+      text-decoration: none;
+      font: 500 12.5px/1 'Inter', sans-serif;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: background 200ms ease;
+    }
+    .btn-primary:hover { background: var(--cobalt); }
+    .btn-secondary {
+      height: 38px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      color: var(--ink);
+      border: 1px solid var(--hairline);
+      font: 500 12px/1 'Inter', sans-serif;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: border-color 180ms ease, color 180ms ease;
+    }
+    .btn-secondary:hover { border-color: var(--cobalt); color: var(--cobalt); }
+
+    /* Footer */
+    .footer {
+      margin-top: 56px;
+      padding: 28px 6px 0;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 12.5px;
+      color: var(--ink-3);
+    }
+    .footer a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid transparent; transition: color 180ms ease, border-color 180ms ease; }
+    .footer a:hover { color: var(--cobalt); border-bottom-color: var(--cobalt); }
+    .footer-credit { display: flex; flex-direction: column; gap: 2px; }
+    .footer-brand {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink-2);
+      text-decoration: none;
+      border-bottom: none;
+      line-height: 1.3;
+    }
+    .footer-brand:hover { color: var(--cobalt); border-bottom-color: transparent; }
+    .footer-tagline {
+      font-size: 12px;
+      color: var(--ink-3);
+      line-height: 1.35;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: var(--canvas);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 16px 32px -12px rgba(10, 14, 22, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms ease, transform 240ms var(--ease-editorial);
+      z-index: 120;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- ==================== FLOATING TOP BAR ==================== -->
+    <header class="site-header" id="site-header">
+      <nav class="nav-card" aria-label="Primary navigation">
+        <a href="https://rslive.tech/" target="_blank" rel="noopener noreferrer" class="brand-lockup" aria-label="RS Live Technologies">
+          <svg width="26" height="23" viewBox="0 0 64 56" fill="none" aria-hidden="true">
+            <path d="M12.2 44.6C15.0 31.0 18.2 18.6 21.6 10.6C24.4 9.2 33.0 8.8 33.4 15.6C33.8 21.8 24.4 25.4 18.6 26.2C24.2 27.6 27.4 36.2 31.2 41.8C33.6 45.2 37.2 42.4 40.4 37.2" stroke="var(--logo-r)" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M51.4 18.4C49.5 13.5 42.8 13.4 40.4 18.4C38.4 22.6 42.4 26.0 46.6 28.4C51.2 31.0 52.8 36.8 48.2 41.6C44.4 45.4 37.6 45.0 34.8 41.2" stroke="var(--logo-s)" stroke-width="2.55" stroke-linecap="round"/>
+            <path d="M55.4 39.2C57.1 39.0 58.3 40.4 58.1 42.1C57.9 43.7 56.3 44.6 54.8 44.3C53.4 44.0 52.6 42.5 52.9 41.1C53.2 39.9 54.2 39.3 55.4 39.2Z" fill="var(--logo-seal)"/>
+          </svg>
+          <span class="brand-word">LIVE TECHNOLOGIES</span>
+          <span class="brand-divider" aria-hidden="true"></span>
+          <span class="brand-project">StagePlot-Remake</span>
+        </a>
+
+        <div class="nav-actions">
+          <div class="seg-control" role="group" aria-label="Language">
+            <button type="button" class="seg-btn" data-lang-btn="en" aria-pressed="true">EN</button>
+            <button type="button" class="seg-btn" data-lang-btn="zh" aria-pressed="false">中文</button>
+          </div>
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle theme" title="Toggle theme">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" id="theme-icon">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+          </button>
+          <a href="https://rslive.tech/en/open-source" target="_blank" rel="noopener noreferrer" class="nav-gh-link" id="nav-os-link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+            <span data-i18n="navOpenSource">Open Source</span>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ==================== FRAMED HERO ==================== -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <svg class="hero-motif" viewBox="0 0 340 240" fill="none" aria-hidden="true">
+        <rect x="112" y="44" width="124" height="146" rx="18" fill="#164694" fill-opacity="0.10" stroke="#164694" stroke-opacity="0.16"/>
+        <rect x="176" y="88" width="132" height="118" rx="18" fill="#D6A463" fill-opacity="0.14"/>
+        <circle cx="144" cy="146" r="54" fill="#C85A3F" fill-opacity="0.10"/>
+        <line x1="78" y1="68" x2="294" y2="68" stroke="#6E7F74" stroke-opacity="0.22" stroke-width="1"/>
+        <line x1="94" y1="126" x2="310" y2="126" stroke="#1A2230" stroke-opacity="0.10" stroke-width="1" stroke-dasharray="3 4"/>
+      </svg>
+
+      <div class="hero-inner">
+        <p class="eyebrow" data-i18n="eyebrow">RS Live Technologies · Open-Source Asset Library</p>
+        <h1 id="hero-heading" data-i18n-html="heroTitle">StagePlot <em>Remastered.</em></h1>
+        <p class="hero-lead" data-i18n-html="heroLead"></p>
+      </div>
+
+      <div class="hero-bottom">
+        <div class="stats-row">
+          <div class="stat-pill"><strong id="stat-assets">—</strong> <span data-i18n="statAssets">assets</span></div>
+          <div class="stat-pill"><strong id="stat-cats">—</strong> <span data-i18n="statCats">categories</span></div>
+          <div class="stat-pill"><strong id="stat-size">—</strong> <span data-i18n="statSize">raw PNG</span></div>
+          <div class="stat-pill"><strong>MIT</strong> <span data-i18n="statLicense">commercial OK</span></div>
+        </div>
+
+        <div class="split-cta">
+          <a href="https://github.com/rslivetech/StagePlot-Remake/releases/latest" id="cta-releases" class="split-cta-pill" target="_blank" rel="noopener noreferrer" data-i18n="ctaDrawio">Draw.IO Packs</a>
+          <a href="https://github.com/rslivetech/StagePlot-Remake/releases/latest" id="cta-releases-arrow" class="split-cta-arrow" target="_blank" rel="noopener noreferrer" aria-label="Download Draw.IO Packs">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== GALLERY WORKSPACE ==================== -->
+    <div class="workspace">
+      <aside class="sidebar liquid-glass" aria-label="Asset categories">
+        <div class="rail-head">
+          <span class="rail-label" data-i18n="categoriesLabel">Categories</span>
+          <span class="cat-count" id="rail-total">0</span>
+        </div>
+        <div class="cat-list" id="cat-list"></div>
+      </aside>
+
+      <main class="gallery-col">
+        <div class="controls">
+          <div class="search-wrap">
+            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="search-input" class="search-input" autocomplete="off" placeholder="Search assets, filenames, or categories…" />
+            <button type="button" id="search-clear" class="search-clear" aria-label="Clear search">×</button>
+          </div>
+
+          <div class="ctrl-right">
+            <div class="seg-control" role="group" aria-label="Preview background">
+              <button type="button" class="seg-btn" data-surface-btn="paper" aria-pressed="true" data-i18n="surfPaper">Paper</button>
+              <button type="button" class="seg-btn" data-surface-btn="dark" aria-pressed="false" data-i18n="surfDark">Stage</button>
+              <button type="button" class="seg-btn" data-surface-btn="checker" aria-pressed="false" data-i18n="surfChecker">Grid</button>
+            </div>
+            <select id="sort-select" class="sort-select" aria-label="Sort assets">
+              <option value="name" data-i18n="sortName">Name A–Z</option>
+              <option value="category" data-i18n="sortCategory">Category</option>
+              <option value="size" data-i18n="sortSize">Size ↓</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="results-meta">
+          <h2 class="results-title" id="results-title">All <em>Assets</em></h2>
+          <span class="results-count" id="results-count">—</span>
+        </div>
+
+        <div class="asset-grid" id="asset-grid"></div>
+        <div class="empty-state" id="empty-state">
+          <strong data-i18n="emptyTitle">No matching assets</strong>
+          <span data-i18n="emptyHint">Try a different keyword or reset the category filter.</span>
+        </div>
+      </main>
+    </div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <svg width="22" height="19" viewBox="0 0 64 56" fill="none" aria-hidden="true">
+          <path d="M12.2 44.6C15.0 31.0 18.2 18.6 21.6 10.6C24.4 9.2 33.0 8.8 33.4 15.6C33.8 21.8 24.4 25.4 18.6 26.2C24.2 27.6 27.4 36.2 31.2 41.8C33.6 45.2 37.2 42.4 40.4 37.2" stroke="var(--logo-r)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M51.4 18.4C49.5 13.5 42.8 13.4 40.4 18.4C38.4 22.6 42.4 26.0 46.6 28.4C51.2 31.0 52.8 36.8 48.2 41.6C44.4 45.4 37.6 45.0 34.8 41.2" stroke="var(--logo-s)" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M55.4 39.2C57.1 39.0 58.3 40.4 58.1 42.1C57.9 43.7 56.3 44.6 54.8 44.3C53.4 44.0 52.6 42.5 52.9 41.1C53.2 39.9 54.2 39.3 55.4 39.2Z" fill="var(--logo-seal)"/>
+        </svg>
+        <div class="footer-credit">
+          <a href="https://rslive.tech/" target="_blank" rel="noopener noreferrer" class="footer-brand">RS Live Technologies</a>
+          <div class="footer-tagline">We make lives.</div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="https://rslive.tech/en/open-source" id="footer-os-link" target="_blank" rel="noopener noreferrer" data-i18n="footerOs">RS Live Open Source</a>
+        <a href="https://www.reddit.com/r/livesound/comments/1700war/is_stageplotpro_dead/" target="_blank" rel="noopener noreferrer" data-i18n="footerTribute">In Memory of Albert Francis</a>
+        <a href="LICENSE" target="_blank" rel="noopener noreferrer" data-i18n="footerLicense">MIT License</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== LIGHTBOX MODAL ==================== -->
+  <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-stage-wrap" id="modal-stage" data-surface="paper">
+        <button type="button" class="modal-nav-btn modal-prev" id="modal-prev" aria-label="Previous asset">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <img id="modal-img" alt="" />
+        <button type="button" class="modal-nav-btn modal-next" id="modal-next" aria-label="Next asset">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-side">
+        <div>
+          <div class="modal-top">
+            <div>
+              <div class="modal-cat" id="modal-cat"></div>
+              <h3 class="modal-title" id="modal-title"></h3>
+            </div>
+            <button type="button" class="modal-close" id="modal-close" aria-label="Close">×</button>
+          </div>
+
+          <div class="seg-control" style="margin:14px 0;" role="group" aria-label="Modal preview background">
+            <button type="button" class="seg-btn" data-surface-btn="paper" aria-pressed="true" data-i18n="surfPaper">Paper</button>
+            <button type="button" class="seg-btn" data-surface-btn="dark" aria-pressed="false" data-i18n="surfDark">Stage</button>
+            <button type="button" class="seg-btn" data-surface-btn="checker" aria-pressed="false" data-i18n="surfChecker">Grid</button>
+          </div>
+
+          <table class="meta-table">
+            <tbody>
+              <tr><td data-i18n="metaFolder">Folder</td><td id="meta-folder"></td></tr>
+              <tr><td data-i18n="metaFile">File</td><td id="meta-file"></td></tr>
+              <tr><td data-i18n="metaDims">Dimensions</td><td id="meta-dims"></td></tr>
+              <tr><td data-i18n="metaSize">Size</td><td id="meta-size"></td></tr>
+              <tr><td data-i18n="metaIndex">Index</td><td id="meta-index"></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="modal-actions">
+          <a id="modal-download" class="btn-primary" download>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span data-i18n="btnDownload">Download Full PNG</span>
+          </a>
+          <button type="button" id="modal-copy-path" class="btn-secondary" data-i18n="btnCopyPath">Copy Relative Path</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- __MANIFEST_START__ -->
+  <script id="asset-manifest" type="application/json">{"categories":[{"id":"agt","en":"Acoustic Guitar","zh":"原声吉他","count":9},{"id":"artist","en":"Artists & Musicians","zh":"乐手 / 人物","count":14},{"id":"bass","en":"Bass & Amps","zh":"贝斯与音箱","count":10},{"id":"choir","en":"Choir & Risers","zh":"合唱组","count":7},{"id":"device","en":"Devices & FX","zh":"调音台与音频设备","count":43},{"id":"dj","en":"DJ Gear","zh":"DJ 设备","count":6},{"id":"drum","en":"Drums & Kits","zh":"鼓组","count":24},{"id":"egt","en":"Electric Guitar & Amps","zh":"电吉他与音箱","count":12},{"id":"equipment","en":"Stage Equipment & Racks","zh":"舞台设备与机柜","count":37},{"id":"gt_stand","en":"Guitar Stands","zh":"吉他支架","count":9},{"id":"io","en":"I/O, Cables & Connectors","zh":"接口与连接器","count":43},{"id":"keyborad","en":"Keyboards & Organs","zh":"键盘与风琴","count":28},{"id":"mic","en":"Microphones","zh":"话筒","count":6},{"id":"mic_stand","en":"Mic Stands","zh":"话筒支架","count":16},{"id":"monitor","en":"Stage Monitors & IEM","zh":"返听与耳返","count":7},{"id":"music_stand","en":"Music Stands","zh":"乐谱架","count":4},{"id":"pedal","en":"Effect Pedals","zh":"效果器踏板","count":7},{"id":"percussion","en":"Percussion","zh":"打击乐器","count":39},{"id":"piano","en":"Pianos","zh":"钢琴","count":7},{"id":"pluck","en":"Plucked Strings","zh":"弹拨与民乐","count":24},{"id":"power","en":"Power & Distro","zh":"电源与配电","count":18},{"id":"saxphone","en":"Saxophones","zh":"萨克斯风","count":7},{"id":"seat","en":"Seats & Stools","zh":"座椅与琴凳","count":6},{"id":"singer","en":"Singers","zh":"歌手","count":1},{"id":"speaker","en":"PA Speakers","zh":"主扩音箱","count":10},{"id":"string","en":"Bowed Strings","zh":"弦乐器","count":7},{"id":"synth","en":"Synthesizers","zh":"合成器","count":18},{"id":"table","en":"Tables & Platforms","zh":"桌台与讲台","count":12},{"id":"wind","en":"Wind Instruments","zh":"管乐器","count":23}],"items":[{"c":"agt","t":"acouseated","f":"acouseated_online.png","p":"remake/agt/acouseated_online.png","w":1024,"h":1024,"b":481245},{"c":"agt","t":"acousticguitar","f":"acousticguitar_online.png","p":"remake/agt/acousticguitar_online.png","w":832,"h":1248,"b":500428},{"c":"agt","t":"dobroplayer","f":"dobroplayer_online.png","p":"remake/agt/dobroplayer_online.png","w":1024,"h":1024,"b":805781},{"c":"agt","t":"femacostand","f":"femacostand_online.png","p":"remake/agt/femacostand_online.png","w":1152,"h":864,"b":593486},{"c":"agt","t":"femacoustic","f":"femacoustic_online.png","p":"remake/agt/femacoustic_online.png","w":1024,"h":1024,"b":580795},{"c":"agt","t":"Guitarist","f":"Guitarist_online.png","p":"remake/agt/Guitarist_online.png","w":1152,"h":864,"b":515840},{"c":"agt","t":"National","f":"National_online.png","p":"remake/agt/National_online.png","w":832,"h":1248,"b":498590},{"c":"agt","t":"tiple","f":"tiple_online.png","p":"remake/agt/tiple_online.png","w":832,"h":1248,"b":499668},{"c":"agt","t":"twelvestring","f":"twelvestring_online.png","p":"remake/agt/twelvestring_online.png","w":956,"h":1435,"b":989386},{"c":"artist","t":"conductor","f":"conductor_online.png","p":"remake/artist/conductor_online.png","w":832,"h":1248,"b":803082},{"c":"artist","t":"dancer","f":"dancer_online.png","p":"remake/artist/dancer_online.png","w":1152,"h":864,"b":437421},{"c":"artist","t":"femseated","f":"femseated_online.png","p":"remake/artist/femseated_online.png","w":832,"h":1248,"b":763300},{"c":"artist","t":"generic","f":"generic_online.png","p":"remake/artist/generic_online.png","w":1024,"h":1024,"b":391698},{"c":"artist","t":"Girl","f":"Girl_online.png","p":"remake/artist/Girl_online.png","w":1024,"h":1024,"b":530728},{"c":"artist","t":"keytar","f":"keytar_online.png","p":"remake/artist/keytar_online.png","w":1344,"h":756,"b":517300},{"c":"artist","t":"keytarplayer","f":"keytarplayer_online.png","p":"remake/artist/keytarplayer_online.png","w":1248,"h":832,"b":541856},{"c":"artist","t":"Man1","f":"Man1_online.png","p":"remake/artist/Man1_online.png","w":864,"h":1152,"b":784081},{"c":"artist","t":"Man2","f":"Man2_online.png","p":"remake/artist/Man2_online.png","w":1024,"h":1024,"b":551565},{"c":"artist","t":"Man3","f":"Man3_online.png","p":"remake/artist/Man3_online.png","w":1024,"h":1024,"b":478283},{"c":"artist","t":"seated","f":"seated_online.png","p":"remake/artist/seated_online.png","w":1024,"h":1024,"b":442610},{"c":"artist","t":"Woman1","f":"Woman1_online.png","p":"remake/artist/Woman1_online.png","w":864,"h":1152,"b":585015},{"c":"artist","t":"Woman2","f":"Woman2_online.png","p":"remake/artist/Woman2_online.png","w":1024,"h":1024,"b":380140},{"c":"artist","t":"Woman3","f":"Woman3_online.png","p":"remake/artist/Woman3_online.png","w":1024,"h":1024,"b":518220},{"c":"bass","t":"Ampeg","f":"Ampeg_online.png","p":"remake/bass/Ampeg_online.png","w":1344,"h":756,"b":939348},{"c":"bass","t":"bass_preamp_di","f":"bass_preamp_di_online.png","p":"remake/bass/bass_preamp_di_online.png","w":1152,"h":864,"b":874282},{"c":"bass","t":"BassAmp","f":"BassAmp_online.png","p":"remake/bass/BassAmp_online.png","w":1152,"h":864,"b":996074},{"c":"bass","t":"bassist","f":"bassist_online.png","p":"remake/bass/bassist_online.png","w":1344,"h":756,"b":329914},{"c":"bass","t":"Beguitarist","f":"Beguitarist_online.png","p":"remake/bass/Beguitarist_online.png","w":1344,"h":756,"b":527836},{"c":"bass","t":"BlondeBassman","f":"BlondeBassman_online.png","p":"remake/bass/BlondeBassman_online.png","w":1248,"h":832,"b":628089},{"c":"bass","t":"ebassist","f":"ebassist_online.png","p":"remake/bass/ebassist_online.png","w":1344,"h":756,"b":465788},{"c":"bass","t":"eighttens","f":"eighttens_online.png","p":"remake/bass/eighttens_online.png","w":1024,"h":1024,"b":570890},{"c":"bass","t":"fourtens","f":"fourtens_online.png","p":"remake/bass/fourtens_online.png","w":1248,"h":832,"b":748679},{"c":"bass","t":"P_Bass","f":"P_Bass_online.png","p":"remake/bass/P_Bass_online.png","w":832,"h":1248,"b":417838},{"c":"choir","t":"choir","f":"choir_online.png","p":"remake/choir/choir_online.png","w":1248,"h":832,"b":944393},{"c":"choir","t":"choralriser2","f":"choralriser2_online.png","p":"remake/choir/choralriser2_online.png","w":1344,"h":756,"b":650767},{"c":"choir","t":"choralriser3","f":"choralriser3_online.png","p":"remake/choir/choralriser3_online.png","w":1344,"h":756,"b":638413},{"c":"choir","t":"choralriser6","f":"choralriser6_online.png","p":"remake/choir/choralriser6_online.png","w":1344,"h":756,"b":422175},{"c":"choir","t":"choralriser8","f":"choralriser8_online.png","p":"remake/choir/choralriser8_online.png","w":1344,"h":756,"b":730154},{"c":"choir","t":"mchoir","f":"mchoir_online.png","p":"remake/choir/mchoir_online.png","w":1344,"h":756,"b":965140},{"c":"choir","t":"smchoir","f":"smchoir_online.png","p":"remake/choir/smchoir_online.png","w":1152,"h":864,"b":373842},{"c":"device","t":"audio_converter_A","f":"audio_converter_A_online.png","p":"remake/device/audio_converter_A_online.png","w":1344,"h":756,"b":335696},{"c":"device","t":"audio_converter_B","f":"audio_converter_B_online.png","p":"remake/device/audio_converter_B_online.png","w":1344,"h":756,"b":269016},{"c":"device","t":"audio_converter_C","f":"audio_converter_C_online.png","p":"remake/device/audio_converter_C_online.png","w":1024,"h":1024,"b":398231},{"c":"device","t":"CDplayer","f":"CDplayer_online.png","p":"remake/device/CDplayer_online.png","w":1344,"h":756,"b":363697},{"c":"device","t":"Compressor","f":"Compressor_online.png","p":"remake/device/Compressor_online.png","w":1344,"h":756,"b":227810},{"c":"device","t":"DI","f":"DI_online.png","p":"remake/device/DI_online.png","w":832,"h":1248,"b":320532},{"c":"device","t":"EQ","f":"EQ_online.png","p":"remake/device/EQ_online.png","w":1344,"h":756,"b":504062},{"c":"device","t":"fan","f":"fan_online.png","p":"remake/device/fan_online.png","w":1152,"h":864,"b":551708},{"c":"device","t":"Gates","f":"Gates_online.png","p":"remake/device/Gates_online.png","w":1344,"h":756,"b":333501},{"c":"device","t":"iem_transmitter","f":"iem_transmitter_online.png","p":"remake/device/iem_transmitter_online.png","w":1344,"h":756,"b":249239},{"c":"device","t":"intercom_base","f":"intercom_base_online.png","p":"remake/device/intercom_base_online.png","w":1344,"h":756,"b":262362},{"c":"device","t":"intercom_beltpack","f":"intercom_beltpack_online.png","p":"remake/device/intercom_beltpack_online.png","w":1024,"h":1024,"b":618650},{"c":"device","t":"ipad","f":"ipad_online.png","p":"remake/device/ipad_online.png","w":1152,"h":864,"b":342739},{"c":"device","t":"Laptop","f":"Laptop_online.png","p":"remake/device/Laptop_online.png","w":1248,"h":832,"b":526781},{"c":"device","t":"mackie402","f":"mackie402_online.png","p":"remake/device/mackie402_online.png","w":864,"h":1152,"b":553119},{"c":"device","t":"master_processor","f":"master_processor_online.png","p":"remake/device/master_processor_online.png","w":1344,"h":756,"b":326699},{"c":"device","t":"mixer_A","f":"mixer_A_online.png","p":"remake/device/mixer_A_online.png","w":1344,"h":756,"b":889371},{"c":"device","t":"mixer_B","f":"mixer_B_online.png","p":"remake/device/mixer_B_online.png","w":1344,"h":756,"b":1001271},{"c":"device","t":"mixer_C","f":"mixer_C_online.png","p":"remake/device/mixer_C_online.png","w":1344,"h":756,"b":1280553},{"c":"device","t":"mixer_classic","f":"mixer_classic_online.png","p":"remake/device/mixer_classic_online.png","w":1248,"h":832,"b":606974},{"c":"device","t":"mixer_D","f":"mixer_D_online.png","p":"remake/device/mixer_D_online.png","w":1344,"h":756,"b":927197},{"c":"device","t":"mixer_E","f":"mixer_E_online.png","p":"remake/device/mixer_E_online.png","w":1248,"h":832,"b":863588},{"c":"device","t":"network_switch_audio","f":"network_switch_audio_online.png","p":"remake/device/network_switch_audio_online.png","w":1344,"h":756,"b":281863},{"c":"device","t":"personal_mixer","f":"personal_mixer_online.png","p":"remake/device/personal_mixer_online.png","w":1024,"h":1024,"b":465493},{"c":"device","t":"playback_switcher","f":"playback_switcher_online.png","p":"remake/device/playback_switcher_online.png","w":1344,"h":756,"b":274019},{"c":"device","t":"projector_stage","f":"projector_stage_online.png","p":"remake/device/projector_stage_online.png","w":1024,"h":1024,"b":323217},{"c":"device","t":"rack_ups","f":"rack_ups_online.png","p":"remake/device/rack_ups_online.png","w":1344,"h":756,"b":334318},{"c":"device","t":"reverb_processor_A","f":"reverb_processor_A_online.png","p":"remake/device/reverb_processor_A_online.png","w":1344,"h":756,"b":305734},{"c":"device","t":"reverb_processor_B","f":"reverb_processor_B_online.png","p":"remake/device/reverb_processor_B_online.png","w":1344,"h":756,"b":449574},{"c":"device","t":"reverb_processor_C","f":"reverb_processor_C_online.png","p":"remake/device/reverb_processor_C_online.png","w":1344,"h":756,"b":408135},{"c":"device","t":"rf_antenna_combiner","f":"rf_antenna_combiner_online.png","p":"remake/device/rf_antenna_combiner_online.png","w":1344,"h":756,"b":268341},{"c":"device","t":"rf_antenna_helical","f":"rf_antenna_helical_online.png","p":"remake/device/rf_antenna_helical_online.png","w":1024,"h":1024,"b":565717},{"c":"device","t":"rf_antenna_paddle","f":"rf_antenna_paddle_online.png","p":"remake/device/rf_antenna_paddle_online.png","w":1024,"h":1024,"b":405676},{"c":"device","t":"rf_receiver_4ch","f":"rf_receiver_4ch_online.png","p":"remake/device/rf_receiver_4ch_online.png","w":1344,"h":756,"b":262313},{"c":"device","t":"sampler","f":"sampler_online.png","p":"remake/device/sampler_online.png","w":1344,"h":756,"b":372535},{"c":"device","t":"SGI_RX","f":"SGI_RX_online.png","p":"remake/device/SGI_RX_online.png","w":832,"h":1248,"b":366485},{"c":"device","t":"SGI_TX","f":"SGI_TX_online.png","p":"remake/device/SGI_TX_online.png","w":832,"h":1248,"b":357536},{"c":"device","t":"skb_rack_case","f":"skb_rack_case_online.png","p":"remake/device/skb_rack_case_online.png","w":1024,"h":1024,"b":709189},{"c":"device","t":"stagebox_digital_A","f":"stagebox_digital_A_online.png","p":"remake/device/stagebox_digital_A_online.png","w":1344,"h":756,"b":484653},{"c":"device","t":"stagebox_digital_B","f":"stagebox_digital_B_online.png","p":"remake/device/stagebox_digital_B_online.png","w":1344,"h":756,"b":441651},{"c":"device","t":"stereoDI","f":"stereoDI_online.png","p":"remake/device/stereoDI_online.png","w":832,"h":1248,"b":342088},{"c":"device","t":"talkback_switch_box","f":"talkback_switch_box_online.png","p":"remake/device/talkback_switch_box_online.png","w":1024,"h":1024,"b":498794},{"c":"device","t":"timecode_sync","f":"timecode_sync_online.png","p":"remake/device/timecode_sync_online.png","w":1024,"h":1024,"b":411627},{"c":"dj","t":"dj_setup","f":"dj_setup_online.png","p":"remake/dj/dj_setup_online.png","w":1248,"h":832,"b":815074},{"c":"dj","t":"DJM800","f":"DJM800_online.png","p":"remake/dj/DJM800_online.png","w":1024,"h":1024,"b":587871},{"c":"dj","t":"DJsetup3","f":"DJsetup3_online.png","p":"remake/dj/DJsetup3_online.png","w":1344,"h":756,"b":463741},{"c":"dj","t":"DJsetup","f":"DJsetup_online.png","p":"remake/dj/DJsetup_online.png","w":1344,"h":756,"b":673660},{"c":"dj","t":"PioneerCDJ2000","f":"PioneerCDJ2000_online.png","p":"remake/dj/PioneerCDJ2000_online.png","w":1024,"h":1024,"b":608707},{"c":"dj","t":"SL1200","f":"SL1200_online.png","p":"remake/dj/SL1200_online.png","w":1152,"h":864,"b":942753},{"c":"drum","t":"Bassdrum","f":"Bassdrum_online.png","p":"remake/drum/Bassdrum_online.png","w":1024,"h":1024,"b":563519},{"c":"drum","t":"Cowbell","f":"Cowbell_online.png","p":"remake/drum/Cowbell_online.png","w":1024,"h":1024,"b":612582},{"c":"drum","t":"crash","f":"crash_online.png","p":"remake/drum/crash_online.png","w":1024,"h":1024,"b":537467},{"c":"drum","t":"cymbal","f":"cymbal_online.png","p":"remake/drum/cymbal_online.png","w":864,"h":1152,"b":840409},{"c":"drum","t":"doublekick","f":"doublekick_online.png","p":"remake/drum/doublekick_online.png","w":1152,"h":864,"b":465524},{"c":"drum","t":"drummat","f":"drummat_online.png","p":"remake/drum/drummat_online.png","w":1152,"h":864,"b":1185694},{"c":"drum","t":"drummer","f":"drummer_online.png","p":"remake/drum/drummer_online.png","w":864,"h":1152,"b":626818},{"c":"drum","t":"DrummerAfrican","f":"DrummerAfrican_online.png","p":"remake/drum/DrummerAfrican_online.png","w":864,"h":1152,"b":894235},{"c":"drum","t":"drumshield_one","f":"drumshield_one_online.png","p":"remake/drum/drumshield_one_online.png","w":1152,"h":864,"b":291154},{"c":"drum","t":"drumshield_three","f":"drumshield_three_online.png","p":"remake/drum/drumshield_three_online.png","w":1344,"h":756,"b":267783},{"c":"drum","t":"drumshield_two","f":"drumshield_two_online.png","p":"remake/drum/drumshield_two_online.png","w":1248,"h":832,"b":432416},{"c":"drum","t":"edrums","f":"edrums_online.png","p":"remake/drum/edrums_online.png","w":1248,"h":832,"b":359310},{"c":"drum","t":"floortom","f":"floortom_online.png","p":"remake/drum/floortom_online.png","w":864,"h":1152,"b":307248},{"c":"drum","t":"FourToms","f":"FourToms_online.png","p":"remake/drum/FourToms_online.png","w":1248,"h":832,"b":674996},{"c":"drum","t":"hihat","f":"hihat_online.png","p":"remake/drum/hihat_online.png","w":864,"h":1152,"b":747644},{"c":"drum","t":"kick","f":"kick_online.png","p":"remake/drum/kick_online.png","w":1024,"h":1024,"b":213174},{"c":"drum","t":"ride","f":"ride_online.png","p":"remake/drum/ride_online.png","w":832,"h":1248,"b":972394},{"c":"drum","t":"rototomset","f":"rototomset_online.png","p":"remake/drum/rototomset_online.png","w":1152,"h":864,"b":659986},{"c":"drum","t":"snare","f":"snare_online.png","p":"remake/drum/snare_online.png","w":864,"h":1152,"b":831022},{"c":"drum","t":"ThreeToms","f":"ThreeToms_online.png","p":"remake/drum/ThreeToms_online.png","w":1782,"h":1188,"b":1233364},{"c":"drum","t":"throne","f":"throne_online.png","p":"remake/drum/throne_online.png","w":864,"h":1152,"b":320887},{"c":"drum","t":"tom1","f":"tom1_online.png","p":"remake/drum/tom1_online.png","w":1024,"h":1024,"b":1047536},{"c":"drum","t":"tom2","f":"tom2_online.png","p":"remake/drum/tom2_online.png","w":1024,"h":1024,"b":691900},{"c":"drum","t":"TwoToms","f":"TwoToms_online.png","p":"remake/drum/TwoToms_online.png","w":1248,"h":832,"b":349582},{"c":"egt","t":"eguitarist","f":"eguitarist_online.png","p":"remake/egt/eguitarist_online.png","w":1152,"h":864,"b":354303},{"c":"egt","t":"electricguitar","f":"electricguitar_online.png","p":"remake/egt/electricguitar_online.png","w":832,"h":1248,"b":727134},{"c":"egt","t":"femguitarist","f":"femguitarist_online.png","p":"remake/egt/femguitarist_online.png","w":1248,"h":832,"b":588484},{"c":"egt","t":"FenderAmp","f":"FenderAmp_online.png","p":"remake/egt/FenderAmp_online.png","w":1248,"h":832,"b":888117},{"c":"egt","t":"guitar_modeler_rack","f":"guitar_modeler_rack_online.png","p":"remake/egt/guitar_modeler_rack_online.png","w":1344,"h":756,"b":329898},{"c":"egt","t":"loadbox_cab_sim","f":"loadbox_cab_sim_online.png","p":"remake/egt/loadbox_cab_sim_online.png","w":1152,"h":864,"b":940720},{"c":"egt","t":"marshall","f":"marshall.png","p":"remake/egt/marshall.png","w":1152,"h":864,"b":682366},{"c":"egt","t":"Marshall412A","f":"Marshall412A_online.png","p":"remake/egt/Marshall412A_online.png","w":1248,"h":832,"b":666240},{"c":"egt","t":"MarshallCabs","f":"MarshallCabs_online.png","p":"remake/egt/MarshallCabs_online.png","w":1152,"h":864,"b":735537},{"c":"egt","t":"marshallhead","f":"marshallhead_online.png","p":"remake/egt/marshallhead_online.png","w":1152,"h":864,"b":677211},{"c":"egt","t":"nashville","f":"nashville_online.png","p":"remake/egt/nashville_online.png","w":1248,"h":832,"b":739846},{"c":"egt","t":"vox","f":"vox_online.png","p":"remake/egt/vox_online.png","w":1248,"h":832,"b":873599},{"c":"equipment","t":"amp_rack_touring","f":"amp_rack_touring_online.png","p":"remake/equipment/amp_rack_touring_online.png","w":1024,"h":1024,"b":915821},{"c":"equipment","t":"barricade","f":"barricade_online.png","p":"remake/equipment/barricade_online.png","w":1344,"h":756,"b":149844},{"c":"equipment","t":"bigband","f":"bigband_online.png","p":"remake/equipment/bigband_online.png","w":864,"h":1152,"b":581290},{"c":"equipment","t":"bigband_w","f":"bigband_w_online.png","p":"remake/equipment/bigband_w_online.png","w":864,"h":1152,"b":639126},{"c":"equipment","t":"confidence_monitor","f":"confidence_monitor_online.png","p":"remake/equipment/confidence_monitor_online.png","w":1344,"h":756,"b":467495},{"c":"equipment","t":"curtainold","f":"curtainold_online.png","p":"remake/equipment/curtainold_online.png","w":1344,"h":756,"b":353724},{"c":"equipment","t":"flightcase","f":"flightcase_online.png","p":"remake/equipment/flightcase_online.png","w":1152,"h":864,"b":719679},{"c":"equipment","t":"FloorBox","f":"FloorBox_online.png","p":"remake/equipment/FloorBox_online.png","w":1248,"h":832,"b":433952},{"c":"equipment","t":"fronttoback","f":"fronttoback_online.png","p":"remake/equipment/fronttoback_online.png","w":756,"h":1344,"b":144807},{"c":"equipment","t":"Grande","f":"Grande_online.png","p":"remake/equipment/Grande_online.png","w":1152,"h":864,"b":967195},{"c":"equipment","t":"hazer_machine","f":"hazer_machine_online.png","p":"remake/equipment/hazer_machine_online.png","w":1024,"h":1024,"b":572638},{"c":"equipment","t":"laptop_stand","f":"laptop_stand_online.png","p":"remake/equipment/laptop_stand_online.png","w":1024,"h":1024,"b":345085},{"c":"equipment","t":"LED_Wall","f":"LED_Wall_online.png","p":"remake/equipment/LED_Wall_online.png","w":1344,"h":756,"b":267472},{"c":"equipment","t":"Leg","f":"Leg_online.png","p":"remake/equipment/Leg_online.png","w":1152,"h":864,"b":663259},{"c":"equipment","t":"legwing","f":"legwing_online.png","p":"remake/equipment/legwing_online.png","w":756,"h":1344,"b":188562},{"c":"equipment","t":"oneproj","f":"oneproj_online.png","p":"remake/equipment/oneproj_online.png","w":1344,"h":756,"b":198439},{"c":"equipment","t":"projectionscreen","f":"projectionscreen_online.png","p":"remake/equipment/projectionscreen_online.png","w":1344,"h":756,"b":165318},{"c":"equipment","t":"projectionscreenwider","f":"projectionscreenwider_online.png","p":"remake/equipment/projectionscreenwider_online.png","w":1344,"h":756,"b":177147},{"c":"equipment","t":"projectionscreenwidest","f":"projectionscreenwidest_online.png","p":"remake/equipment/projectionscreenwidest_online.png","w":1344,"h":756,"b":89700},{"c":"equipment","t":"projector_truss","f":"projector_truss_online.png","p":"remake/equipment/projector_truss_online.png","w":1344,"h":756,"b":168217},{"c":"equipment","t":"Rack","f":"Rack_online.png","p":"remake/equipment/Rack_online.png","w":1024,"h":1024,"b":736586},{"c":"equipment","t":"rf30","f":"rf30_online.png","p":"remake/equipment/rf30_online.png","w":1344,"h":756,"b":142066},{"c":"equipment","t":"riserfront","f":"riserfront_online.png","p":"remake/equipment/riserfront_online.png","w":1344,"h":756,"b":106083},{"c":"equipment","t":"rs30","f":"rs30_online.png","p":"remake/equipment/rs30_online.png","w":756,"h":1344,"b":171594},{"c":"equipment","t":"sandbag","f":"sandbag_online.png","p":"remake/equipment/sandbag_online.png","w":1344,"h":756,"b":1017277},{"c":"equipment","t":"stagedgeF","f":"stagedgeF_online.png","p":"remake/equipment/stagedgeF_online.png","w":1344,"h":756,"b":107496},{"c":"equipment","t":"stagedgeL","f":"stagedgeL_online.png","p":"remake/equipment/stagedgeL_online.png","w":756,"h":1344,"b":199828},{"c":"equipment","t":"stagefront","f":"stagefront_online.png","p":"remake/equipment/stagefront_online.png","w":1344,"h":756,"b":212340},{"c":"equipment","t":"stairs","f":"stairs_online.png","p":"remake/equipment/stairs_online.png","w":1024,"h":1024,"b":506760},{"c":"equipment","t":"steps","f":"steps_online.png","p":"remake/equipment/steps_online.png","w":1024,"h":1024,"b":541730},{"c":"equipment","t":"threeproj","f":"threeproj_online.png","p":"remake/equipment/threeproj_online.png","w":1344,"h":756,"b":156877},{"c":"equipment","t":"truss","f":"truss_online.png","p":"remake/equipment/truss_online.png","w":832,"h":1248,"b":790834},{"c":"equipment","t":"trussq","f":"trussq_online.png","p":"remake/equipment/trussq_online.png","w":832,"h":1248,"b":773435},{"c":"equipment","t":"twoproj","f":"twoproj_online.png","p":"remake/equipment/twoproj_online.png","w":1344,"h":756,"b":157935},{"c":"equipment","t":"updown","f":"updown_online.png","p":"remake/equipment/updown_online.png","w":756,"h":1344,"b":192523},{"c":"equipment","t":"washboard","f":"washboard_online.png","p":"remake/equipment/washboard_online.png","w":1344,"h":756,"b":430168},{"c":"equipment","t":"wingright","f":"wingright_online.png","p":"remake/equipment/wingright_online.png","w":756,"h":1344,"b":154133},{"c":"gt_stand","t":"doublestand","f":"doublestand_online.png","p":"remake/gt_stand/doublestand_online.png","w":864,"h":1152,"b":149103},{"c":"gt_stand","t":"doublestand_w","f":"doublestand_w_online.png","p":"remake/gt_stand/doublestand_w_online.png","w":832,"h":1248,"b":782998},{"c":"gt_stand","t":"guitaronstand","f":"guitaronstand_online.png","p":"remake/gt_stand/guitaronstand_online.png","w":832,"h":1248,"b":403479},{"c":"gt_stand","t":"guitarron","f":"guitarron_online.png","p":"remake/gt_stand/guitarron_online.png","w":832,"h":1248,"b":637206},{"c":"gt_stand","t":"guitarstand","f":"guitarstand_online.png","p":"remake/gt_stand/guitarstand_online.png","w":1024,"h":1024,"b":208978},{"c":"gt_stand","t":"gunrack","f":"gunrack_online.png","p":"remake/gt_stand/gunrack_online.png","w":1344,"h":756,"b":213317},{"c":"gt_stand","t":"triplestand","f":"triplestand_online.png","p":"remake/gt_stand/triplestand_online.png","w":864,"h":1152,"b":247338},{"c":"gt_stand","t":"triplestand_w","f":"triplestand_w_online.png","p":"remake/gt_stand/triplestand_w_online.png","w":832,"h":1248,"b":655899},{"c":"gt_stand","t":"waxes","f":"waxes_online.png","p":"remake/gt_stand/waxes_online.png","w":1152,"h":864,"b":832466},{"c":"io","t":"cable_reel","f":"cable_reel_online.png","p":"remake/io/cable_reel_online.png","w":1024,"h":1024,"b":556121},{"c":"io","t":"cat6a_cable","f":"cat6a_cable_online.png","p":"remake/io/cat6a_cable_online.png","w":1344,"h":756,"b":445010},{"c":"io","t":"cat_subsnake_4ch","f":"cat_subsnake_4ch_online.png","p":"remake/io/cat_subsnake_4ch_online.png","w":1024,"h":1024,"b":569738},{"c":"io","t":"dante_avio_adapter","f":"dante_avio_adapter_online.png","p":"remake/io/dante_avio_adapter_online.png","w":1344,"h":756,"b":542318},{"c":"io","t":"dmx_5pin_connector","f":"dmx_5pin_connector_online.png","p":"remake/io/dmx_5pin_connector_online.png","w":1344,"h":756,"b":465854},{"c":"io","t":"doublefemaleXLR","f":"doublefemaleXLR_online.png","p":"remake/io/doublefemaleXLR_online.png","w":1024,"h":1024,"b":378764},{"c":"io","t":"doublemaleXLR","f":"doublemaleXLR_online.png","p":"remake/io/doublemaleXLR_online.png","w":1024,"h":1024,"b":474509},{"c":"io","t":"femaleXLRtoquarter","f":"femaleXLRtoquarter_online.png","p":"remake/io/femaleXLRtoquarter_online.png","w":1248,"h":832,"b":405909},{"c":"io","t":"femaleXLRtoquartertrs","f":"femaleXLRtoquartertrs_online.png","p":"remake/io/femaleXLRtoquartertrs_online.png","w":1546,"h":1030,"b":611794},{"c":"io","t":"HDMI","f":"HDMI_online.png","p":"remake/io/HDMI_online.png","w":1344,"h":756,"b":364923},{"c":"io","t":"madi_coax","f":"madi_coax_online.png","p":"remake/io/madi_coax_online.png","w":1344,"h":756,"b":528446},{"c":"io","t":"madi_lc","f":"madi_lc_online.png","p":"remake/io/madi_lc_online.png","w":1344,"h":756,"b":482495},{"c":"io","t":"madi_sc","f":"madi_sc_online.png","p":"remake/io/madi_sc_online.png","w":1344,"h":756,"b":574656},{"c":"io","t":"maletodoublefemale","f":"maletodoublefemale_online.png","p":"remake/io/maletodoublefemale_online.png","w":864,"h":1152,"b":401019},{"c":"io","t":"multipin_power_19p","f":"multipin_power_19p_online.png","p":"remake/io/multipin_power_19p_online.png","w":1344,"h":756,"b":558635},{"c":"io","t":"NeumannU87suspended","f":"NeumannU87suspended_online.png","p":"remake/io/NeumannU87suspended_online.png","w":756,"h":1344,"b":231499},{"c":"io","t":"optical_connector_2ch","f":"optical_connector_2ch_online.png","p":"remake/io/optical_connector_2ch_online.png","w":1344,"h":756,"b":400377},{"c":"io","t":"optical_connector_4ch","f":"optical_connector_4ch_online.png","p":"remake/io/optical_connector_4ch_online.png","w":1344,"h":756,"b":358186},{"c":"io","t":"optocore_connector","f":"optocore_connector_online.png","p":"remake/io/optocore_connector_online.png","w":1344,"h":756,"b":481467},{"c":"io","t":"power_connector_locking","f":"power_connector_locking_online.png","p":"remake/io/power_connector_locking_online.png","w":1344,"h":756,"b":475474},{"c":"io","t":"power_connector_waterproof","f":"power_connector_waterproof_online.png","p":"remake/io/power_connector_waterproof_online.png","w":1344,"h":756,"b":542150},{"c":"io","t":"quartermale_balanced","f":"quartermale_balanced_online.png","p":"remake/io/quartermale_balanced_online.png","w":1344,"h":756,"b":312543},{"c":"io","t":"quartermale","f":"quartermale_online.png","p":"remake/io/quartermale_online.png","w":1344,"h":756,"b":234788},{"c":"io","t":"quartertomaleXLR","f":"quartertomaleXLR_online.png","p":"remake/io/quartertomaleXLR_online.png","w":1152,"h":864,"b":456503},{"c":"io","t":"quartertrstomaleXLR","f":"quartertrstomaleXLR_online.png","p":"remake/io/quartertrstomaleXLR_online.png","w":1248,"h":832,"b":454921},{"c":"io","t":"RGB","f":"RGB_online.png","p":"remake/io/RGB_online.png","w":1344,"h":756,"b":641850},{"c":"io","t":"S-VID","f":"S-VID_online.png","p":"remake/io/S-VID_online.png","w":864,"h":1152,"b":417457},{"c":"io","t":"sdi_connector","f":"sdi_connector_online.png","p":"remake/io/sdi_connector_online.png","w":1344,"h":756,"b":512230},{"c":"io","t":"speaker_connector_2p","f":"speaker_connector_2p_online.png","p":"remake/io/speaker_connector_2p_online.png","w":1344,"h":756,"b":508991},{"c":"io","t":"speaker_connector_4p","f":"speaker_connector_4p_online.png","p":"remake/io/speaker_connector_4p_online.png","w":1344,"h":756,"b":524030},{"c":"io","t":"stagebox12","f":"stagebox12_online.png","p":"remake/io/stagebox12_online.png","w":832,"h":1248,"b":453345},{"c":"io","t":"stagebox16","f":"stagebox16_online.png","p":"remake/io/stagebox16_online.png","w":832,"h":1248,"b":1048506},{"c":"io","t":"stagebox24","f":"stagebox24_online.png","p":"remake/io/stagebox24_online.png","w":864,"h":1152,"b":513327},{"c":"io","t":"stagebox8","f":"stagebox8_online.png","p":"remake/io/stagebox8_online.png","w":864,"h":1152,"b":761966},{"c":"io","t":"tactical_fiber_reel","f":"tactical_fiber_reel_online.png","p":"remake/io/tactical_fiber_reel_online.png","w":1024,"h":1024,"b":739007},{"c":"io","t":"VGA","f":"VGA_online.png","p":"remake/io/VGA_online.png","w":1698,"h":955,"b":725950},{"c":"io","t":"video_converter_hdmi_sdi","f":"video_converter_hdmi_sdi_online.png","p":"remake/io/video_converter_hdmi_sdi_online.png","w":1024,"h":1024,"b":543766},{"c":"io","t":"video","f":"video_online.png","p":"remake/io/video_online.png","w":1024,"h":1024,"b":661470},{"c":"io","t":"XLR","f":"XLR_online.png","p":"remake/io/XLR_online.png","w":1344,"h":756,"b":446065},{"c":"io","t":"XLRmale","f":"XLRmale_online.png","p":"remake/io/XLRmale_online.png","w":1344,"h":756,"b":380222},{"c":"io","t":"XLRmerge","f":"XLRmerge_online.png","p":"remake/io/XLRmerge_online.png","w":1152,"h":864,"b":552948},{"c":"io","t":"XLRpowered","f":"XLRpowered_online.png","p":"remake/io/XLRpowered_online.png","w":1344,"h":756,"b":250297},{"c":"io","t":"XLRsplitter","f":"XLRsplitter_online.png","p":"remake/io/XLRsplitter_online.png","w":1024,"h":1024,"b":381568},{"c":"keyborad","t":"Accordion","f":"Accordion_online.png","p":"remake/keyborad/Accordion_online.png","w":1344,"h":756,"b":672389},{"c":"keyborad","t":"accordionist","f":"accordionist_online.png","p":"remake/keyborad/accordionist_online.png","w":1024,"h":1024,"b":1043167},{"c":"keyborad","t":"ApexStand","f":"ApexStand_online.png","p":"remake/keyborad/ApexStand_online.png","w":1024,"h":1024,"b":275271},{"c":"keyborad","t":"casio","f":"casio_online.png","p":"remake/keyborad/casio_online.png","w":1344,"h":756,"b":878240},{"c":"keyborad","t":"Celesta","f":"Celesta_online.png","p":"remake/keyborad/Celesta_online.png","w":1344,"h":756,"b":805596},{"c":"keyborad","t":"clavinet","f":"clavinet_online.png","p":"remake/keyborad/clavinet_online.png","w":1344,"h":756,"b":819756},{"c":"keyborad","t":"doublekey","f":"doublekey_online.png","p":"remake/keyborad/doublekey_online.png","w":1344,"h":756,"b":477870},{"c":"keyborad","t":"doublekeystand","f":"doublekeystand_online.png","p":"remake/keyborad/doublekeystand_online.png","w":1248,"h":832,"b":305796},{"c":"keyborad","t":"Fantom","f":"Fantom_online.png","p":"remake/keyborad/Fantom_online.png","w":1344,"h":756,"b":544567},{"c":"keyborad","t":"femkeystand","f":"femkeystand_online.png","p":"remake/keyborad/femkeystand_online.png","w":1024,"h":1024,"b":603293},{"c":"keyborad","t":"Hammond-SK1","f":"Hammond-SK1_online.png","p":"remake/keyborad/Hammond-SK1_online.png","w":1344,"h":756,"b":491844},{"c":"keyborad","t":"HammondB3","f":"HammondB3_online.png","p":"remake/keyborad/HammondB3_online.png","w":1024,"h":1024,"b":1035655},{"c":"keyborad","t":"HammondC","f":"HammondC_online.png","p":"remake/keyborad/HammondC_online.png","w":1344,"h":756,"b":466506},{"c":"keyborad","t":"keyamp","f":"keyamp_online.png","p":"remake/keyborad/keyamp_online.png","w":1024,"h":1024,"b":582910},{"c":"keyborad","t":"keyboardist","f":"keyboardist_online.png","p":"remake/keyborad/keyboardist_online.png","w":1024,"h":1024,"b":367859},{"c":"keyborad","t":"keynostand","f":"keynostand_online.png","p":"remake/keyborad/keynostand_online.png","w":1344,"h":756,"b":425201},{"c":"keyborad","t":"keystand","f":"keystand_online.png","p":"remake/keyborad/keystand_online.png","w":1622,"h":1080,"b":502420},{"c":"keyborad","t":"KorgSV-1","f":"KorgSV-1_online.png","p":"remake/keyborad/KorgSV-1_online.png","w":1344,"h":756,"b":418000},{"c":"keyborad","t":"Mellotron","f":"Mellotron_online.png","p":"remake/keyborad/Mellotron_online.png","w":1920,"h":1080,"b":1488917},{"c":"keyborad","t":"NordStage88","f":"NordStage88_online.png","p":"remake/keyborad/NordStage88_online.png","w":1344,"h":756,"b":559746},{"c":"keyborad","t":"NovationMKII","f":"NovationMKII_online.png","p":"remake/keyborad/NovationMKII_online.png","w":1344,"h":756,"b":569174},{"c":"keyborad","t":"PianoSynth","f":"PianoSynth_online.png","p":"remake/keyborad/PianoSynth_online.png","w":1344,"h":756,"b":281710},{"c":"keyborad","t":"Rhodes","f":"Rhodes_online.png","p":"remake/keyborad/Rhodes_online.png","w":1344,"h":756,"b":564557},{"c":"keyborad","t":"rhodeslegs","f":"rhodeslegs_online.png","p":"remake/keyborad/rhodeslegs_online.png","w":1344,"h":756,"b":434977},{"c":"keyborad","t":"voyager","f":"voyager_online.png","p":"remake/keyborad/voyager_online.png","w":1344,"h":756,"b":674420},{"c":"keyborad","t":"Wurlitzer","f":"Wurlitzer_online.png","p":"remake/keyborad/Wurlitzer_online.png","w":1344,"h":756,"b":438807},{"c":"keyborad","t":"yamahaCP70","f":"yamahaCP70_online.png","p":"remake/keyborad/yamahaCP70_online.png","w":1152,"h":864,"b":668778},{"c":"keyborad","t":"YamahaGT2","f":"YamahaGT2_online.png","p":"remake/keyborad/YamahaGT2_online.png","w":1152,"h":864,"b":792439},{"c":"mic","t":"boundary_mic","f":"boundary_mic_online.png","p":"remake/mic/boundary_mic_online.png","w":1024,"h":1024,"b":541874},{"c":"mic","t":"clipon","f":"clipon_online.png","p":"remake/mic/clipon_online.png","w":832,"h":1248,"b":152426},{"c":"mic","t":"gooseneck_talkback_mic","f":"gooseneck_talkback_mic_online.png","p":"remake/mic/gooseneck_talkback_mic_online.png","w":1024,"h":1024,"b":174032},{"c":"mic","t":"headsetmic","f":"headsetmic_online.png","p":"remake/mic/headsetmic_online.png","w":1152,"h":864,"b":140674},{"c":"mic","t":"wired_mic","f":"wired_mic_online.png","p":"remake/mic/wired_mic_online.png","w":1248,"h":832,"b":152956},{"c":"mic","t":"wireless_mic","f":"wireless_mic_online.png","p":"remake/mic/wireless_mic_online.png","w":1152,"h":864,"b":229514},{"c":"mic_stand","t":"Boom57","f":"Boom57_online.png","p":"remake/mic_stand/Boom57_online.png","w":756,"h":1344,"b":112410},{"c":"mic_stand","t":"BoomLshort","f":"BoomLshort_online.png","p":"remake/mic_stand/BoomLshort_online.png","w":756,"h":1344,"b":223411},{"c":"mic_stand","t":"BoomRshort","f":"BoomRshort_online.png","p":"remake/mic_stand/BoomRshort_online.png","w":756,"h":1344,"b":133301},{"c":"mic_stand","t":"Center_Vocal","f":"Center_Vocal_online.png","p":"remake/mic_stand/Center_Vocal_online.png","w":756,"h":1344,"b":192745},{"c":"mic_stand","t":"drumoverhead","f":"drumoverhead_online.png","p":"remake/mic_stand/drumoverhead_online.png","w":756,"h":1344,"b":95082},{"c":"mic_stand","t":"K&Mstand","f":"K&Mstand_online.png","p":"remake/mic_stand/K&Mstand_online.png","w":756,"h":1344,"b":175269},{"c":"mic_stand","t":"Left_Instrument","f":"Left_Instrument_online.png","p":"remake/mic_stand/Left_Instrument_online.png","w":756,"h":1344,"b":146051},{"c":"mic_stand","t":"Left_Vocal","f":"Left_Vocal_online.png","p":"remake/mic_stand/Left_Vocal_online.png","w":756,"h":1344,"b":137716},{"c":"mic_stand","t":"NeumannU87","f":"NeumannU87_online.png","p":"remake/mic_stand/NeumannU87_online.png","w":756,"h":1344,"b":122085},{"c":"mic_stand","t":"overhead","f":"overhead_online.png","p":"remake/mic_stand/overhead_online.png","w":756,"h":1344,"b":100886},{"c":"mic_stand","t":"Right_Instrument","f":"Right_Instrument_online.png","p":"remake/mic_stand/Right_Instrument_online.png","w":756,"h":1344,"b":146083},{"c":"mic_stand","t":"Right_Vocal","f":"Right_Vocal_online.png","p":"remake/mic_stand/Right_Vocal_online.png","w":756,"h":1344,"b":129540},{"c":"mic_stand","t":"stand_no-mic","f":"stand_no-mic_online.png","p":"remake/mic_stand/stand_no-mic_online.png","w":864,"h":1152,"b":165325},{"c":"mic_stand","t":"standstraight_no-mic","f":"standstraight_no-mic_online.png","p":"remake/mic_stand/standstraight_no-mic_online.png","w":864,"h":1152,"b":286494},{"c":"mic_stand","t":"Straight_short","f":"Straight_short_online.png","p":"remake/mic_stand/Straight_short_online.png","w":864,"h":1152,"b":161532},{"c":"mic_stand","t":"Straight_Vocal","f":"Straight_Vocal_online.png","p":"remake/mic_stand/Straight_Vocal_online.png","w":756,"h":1344,"b":281670},{"c":"monitor","t":"iem_bodypack","f":"iem_bodypack_online.png","p":"remake/monitor/iem_bodypack_online.png","w":1024,"h":1024,"b":364931},{"c":"monitor","t":"IEMwired","f":"IEMwired_online.png","p":"remake/monitor/IEMwired_online.png","w":832,"h":1248,"b":332170},{"c":"monitor","t":"in_ear","f":"in_ear_online.png","p":"remake/monitor/in_ear_online.png","w":832,"h":1248,"b":191156},{"c":"monitor","t":"personal_sys","f":"personal_sys_online.png","p":"remake/monitor/personal_sys_online.png","w":1024,"h":1024,"b":578938},{"c":"monitor","t":"wedge_A","f":"wedge_A_online.png","p":"remake/monitor/wedge_A_online.png","w":1024,"h":1024,"b":471450},{"c":"monitor","t":"wedge_B","f":"wedge_B_online.png","p":"remake/monitor/wedge_B_online.png","w":1024,"h":1024,"b":740374},{"c":"monitor","t":"wedge_classic","f":"wedge_classic_online.png","p":"remake/monitor/wedge_classic_online.png","w":1024,"h":1024,"b":215614},{"c":"music_stand","t":"musicstand","f":"musicstand_online.png","p":"remake/music_stand/musicstand_online.png","w":1024,"h":1024,"b":361322},{"c":"music_stand","t":"standw2lamps","f":"standw2lamps_online.png","p":"remake/music_stand/standw2lamps_online.png","w":1024,"h":1024,"b":260219},{"c":"music_stand","t":"standwlamp","f":"standwlamp_online.png","p":"remake/music_stand/standwlamp_online.png","w":1024,"h":1024,"b":350116},{"c":"music_stand","t":"Vocal2","f":"Vocal2_online.png","p":"remake/music_stand/Vocal2_online.png","w":832,"h":1248,"b":91351},{"c":"pedal","t":"BossPedal","f":"BossPedal_online.png","p":"remake/pedal/BossPedal_online.png","w":832,"h":1248,"b":976680},{"c":"pedal","t":"expression_pedal","f":"expression_pedal_online.png","p":"remake/pedal/expression_pedal_online.png","w":832,"h":1248,"b":968440},{"c":"pedal","t":"multi_fx_compact_touch","f":"multi_fx_compact_touch_online.png","p":"remake/pedal/multi_fx_compact_touch_online.png","w":1344,"h":756,"b":752530},{"c":"pedal","t":"multi_fx_floor_classic","f":"multi_fx_floor_classic_online.png","p":"remake/pedal/multi_fx_floor_classic_online.png","w":1344,"h":756,"b":961826},{"c":"pedal","t":"multi_fx_floor_flagship","f":"multi_fx_floor_flagship_online.png","p":"remake/pedal/multi_fx_floor_flagship_online.png","w":1344,"h":756,"b":977868},{"c":"pedal","t":"pedalboard","f":"pedalboard_online.png","p":"remake/pedal/pedalboard_online.png","w":1248,"h":832,"b":858817},{"c":"pedal","t":"wireless_guitar_pedal","f":"wireless_guitar_pedal_online.png","p":"remake/pedal/wireless_guitar_pedal_online.png","w":832,"h":1248,"b":790416},{"c":"percussion","t":"Atabaque","f":"Atabaque_online.png","p":"remake/percussion/Atabaque_online.png","w":864,"h":1152,"b":1150820},{"c":"percussion","t":"Bongos","f":"Bongos_online.png","p":"remake/percussion/Bongos_online.png","w":1858,"h":1045,"b":1280480},{"c":"percussion","t":"cajavallenata","f":"cajavallenata_online.png","p":"remake/percussion/cajavallenata_online.png","w":1024,"h":1024,"b":406029},{"c":"percussion","t":"cajon","f":"cajon_online.png","p":"remake/percussion/cajon_online.png","w":1024,"h":1024,"b":985924},{"c":"percussion","t":"chimes","f":"chimes_online.png","p":"remake/percussion/chimes_online.png","w":1152,"h":864,"b":317554},{"c":"percussion","t":"cimbalom","f":"cimbalom_online.png","p":"remake/percussion/cimbalom_online.png","w":1152,"h":864,"b":783417},{"c":"percussion","t":"claves","f":"claves_online.png","p":"remake/percussion/claves_online.png","w":832,"h":1248,"b":658090},{"c":"percussion","t":"conga_double","f":"conga_double_online.png","p":"remake/percussion/conga_double_online.png","w":1152,"h":864,"b":449931},{"c":"percussion","t":"conga","f":"conga_online.png","p":"remake/percussion/conga_online.png","w":864,"h":1152,"b":624714},{"c":"percussion","t":"daf","f":"daf_online.png","p":"remake/percussion/daf_online.png","w":1152,"h":864,"b":726513},{"c":"percussion","t":"dholak","f":"dholak_online.png","p":"remake/percussion/dholak_online.png","w":1344,"h":756,"b":609401},{"c":"percussion","t":"Dhumbuk","f":"Dhumbuk_online.png","p":"remake/percussion/Dhumbuk_online.png","w":832,"h":1248,"b":525395},{"c":"percussion","t":"Djembe","f":"Djembe_online.png","p":"remake/percussion/Djembe_online.png","w":864,"h":1152,"b":875224},{"c":"percussion","t":"femperc","f":"femperc_online.png","p":"remake/percussion/femperc_online.png","w":832,"h":1248,"b":462736},{"c":"percussion","t":"glock","f":"glock_online.png","p":"remake/percussion/glock_online.png","w":1152,"h":864,"b":478660},{"c":"percussion","t":"gong","f":"gong_online.png","p":"remake/percussion/gong_online.png","w":1344,"h":756,"b":329329},{"c":"percussion","t":"guiradomenicana","f":"guiradomenicana_online.png","p":"remake/percussion/guiradomenicana_online.png","w":832,"h":1248,"b":934620},{"c":"percussion","t":"maracas","f":"maracas_online.png","p":"remake/percussion/maracas_online.png","w":1024,"h":1024,"b":584957},{"c":"percussion","t":"Marimba","f":"Marimba_online.png","p":"remake/percussion/Marimba_online.png","w":1344,"h":756,"b":718016},{"c":"percussion","t":"matka","f":"matka_online.png","p":"remake/percussion/matka_online.png","w":1024,"h":1024,"b":606179},{"c":"percussion","t":"Nagada","f":"Nagada_online.png","p":"remake/percussion/Nagada_online.png","w":1024,"h":1024,"b":681004},{"c":"percussion","t":"percussionist","f":"percussionist_online.png","p":"remake/percussion/percussionist_online.png","w":864,"h":1152,"b":377072},{"c":"percussion","t":"PercussionistOne","f":"PercussionistOne_online.png","p":"remake/percussion/PercussionistOne_online.png","w":1024,"h":1024,"b":610406},{"c":"percussion","t":"percussionpad","f":"percussionpad_online.png","p":"remake/percussion/percussionpad_online.png","w":864,"h":1152,"b":340586},{"c":"percussion","t":"sixbass","f":"sixbass_online.png","p":"remake/percussion/sixbass_online.png","w":864,"h":1152,"b":830867},{"c":"percussion","t":"Steel","f":"Steel_online.png","p":"remake/percussion/Steel_online.png","w":1344,"h":756,"b":581136},{"c":"percussion","t":"steelpan","f":"steelpan_online.png","p":"remake/percussion/steelpan_online.png","w":1024,"h":1024,"b":671403},{"c":"percussion","t":"surdo","f":"surdo_online.png","p":"remake/percussion/surdo_online.png","w":1024,"h":1024,"b":797184},{"c":"percussion","t":"tabla","f":"tabla_online.png","p":"remake/percussion/tabla_online.png","w":1248,"h":832,"b":626625},{"c":"percussion","t":"tenorpan","f":"tenorpan_online.png","p":"remake/percussion/tenorpan_online.png","w":1024,"h":1024,"b":445130},{"c":"percussion","t":"timbale","f":"timbale_online.png","p":"remake/percussion/timbale_online.png","w":1152,"h":864,"b":450916},{"c":"percussion","t":"timpani1","f":"timpani1_online.png","p":"remake/percussion/timpani1_online.png","w":1024,"h":1024,"b":594916},{"c":"percussion","t":"timpani2","f":"timpani2_online.png","p":"remake/percussion/timpani2_online.png","w":1024,"h":1024,"b":493076},{"c":"percussion","t":"timpani3","f":"timpani3_online.png","p":"remake/percussion/timpani3_online.png","w":1024,"h":1024,"b":565448},{"c":"percussion","t":"timpani4","f":"timpani4_online.png","p":"remake/percussion/timpani4_online.png","w":1024,"h":1024,"b":667104},{"c":"percussion","t":"TimpaniSet","f":"TimpaniSet_online.png","p":"remake/percussion/TimpaniSet_online.png","w":1248,"h":832,"b":567270},{"c":"percussion","t":"triangle","f":"triangle_online.png","p":"remake/percussion/triangle_online.png","w":1024,"h":1024,"b":185491},{"c":"percussion","t":"TubularBells","f":"TubularBells_online.png","p":"remake/percussion/TubularBells_online.png","w":1344,"h":756,"b":716503},{"c":"percussion","t":"tupan","f":"tupan_online.png","p":"remake/percussion/tupan_online.png","w":1024,"h":1024,"b":441858},{"c":"piano","t":"BabyGrand","f":"BabyGrand_online.png","p":"remake/piano/BabyGrand_online.png","w":864,"h":1152,"b":633774},{"c":"piano","t":"ClosedGrand","f":"ClosedGrand_online.png","p":"remake/piano/ClosedGrand_online.png","w":864,"h":1152,"b":1183809},{"c":"piano","t":"grandpiano1","f":"grandpiano1_online.png","p":"remake/piano/grandpiano1_online.png","w":864,"h":1152,"b":1555732},{"c":"piano","t":"grandpiano","f":"grandpiano_online.png","p":"remake/piano/grandpiano_online.png","w":832,"h":1248,"b":524381},{"c":"piano","t":"Harpsichord","f":"Harpsichord_online.png","p":"remake/piano/Harpsichord_online.png","w":832,"h":1248,"b":1001481},{"c":"piano","t":"pplayer","f":"pplayer_online.png","p":"remake/piano/pplayer_online.png","w":864,"h":1152,"b":689039},{"c":"piano","t":"upright","f":"upright_online.png","p":"remake/piano/upright_online.png","w":1152,"h":864,"b":462296},{"c":"pluck","t":"acouwhite","f":"acouwhite_online.png","p":"remake/pluck/acouwhite_online.png","w":1024,"h":1024,"b":1018506},{"c":"pluck","t":"AcuBassist","f":"AcuBassist_online.png","p":"remake/pluck/AcuBassist_online.png","w":864,"h":1152,"b":807644},{"c":"pluck","t":"azerisaz","f":"azerisaz_online.png","p":"remake/pluck/azerisaz_online.png","w":756,"h":1344,"b":656491},{"c":"pluck","t":"balalaika","f":"balalaika_online.png","p":"remake/pluck/balalaika_online.png","w":1024,"h":1024,"b":457968},{"c":"pluck","t":"banjo_guy","f":"banjo_guy_online.png","p":"remake/pluck/banjo_guy_online.png","w":1152,"h":864,"b":620687},{"c":"pluck","t":"banjo","f":"banjo_online.png","p":"remake/pluck/banjo_online.png","w":756,"h":1344,"b":591466},{"c":"pluck","t":"bouzouki","f":"bouzouki_online.png","p":"remake/pluck/bouzouki_online.png","w":756,"h":1344,"b":536645},{"c":"pluck","t":"charango","f":"charango_online.png","p":"remake/pluck/charango_online.png","w":756,"h":1344,"b":350750},{"c":"pluck","t":"citola","f":"citola_online.png","p":"remake/pluck/citola_online.png","w":756,"h":1344,"b":526689},{"c":"pluck","t":"cuatro","f":"cuatro_online.png","p":"remake/pluck/cuatro_online.png","w":756,"h":1344,"b":804070},{"c":"pluck","t":"Dulcimer","f":"Dulcimer_online.png","p":"remake/pluck/Dulcimer_online.png","w":1344,"h":756,"b":713721},{"c":"pluck","t":"dulcimerplayer","f":"dulcimerplayer_online.png","p":"remake/pluck/dulcimerplayer_online.png","w":1024,"h":1024,"b":697080},{"c":"pluck","t":"harp","f":"harp_online.png","p":"remake/pluck/harp_online.png","w":756,"h":1344,"b":666240},{"c":"pluck","t":"kalimba","f":"kalimba_online.png","p":"remake/pluck/kalimba_online.png","w":864,"h":1152,"b":933924},{"c":"pluck","t":"lapsteel","f":"lapsteel_online.png","p":"remake/pluck/lapsteel_online.png","w":1344,"h":756,"b":367157},{"c":"pluck","t":"Lute","f":"Lute_online.png","p":"remake/pluck/Lute_online.png","w":832,"h":1248,"b":411203},{"c":"pluck","t":"mandolin","f":"mandolin_online.png","p":"remake/pluck/mandolin_online.png","w":864,"h":1152,"b":537869},{"c":"pluck","t":"mandoman","f":"mandoman_online.png","p":"remake/pluck/mandoman_online.png","w":1024,"h":1024,"b":223098},{"c":"pluck","t":"Oud","f":"Oud_online.png","p":"remake/pluck/Oud_online.png","w":832,"h":1248,"b":580235},{"c":"pluck","t":"Sitar","f":"Sitar_online.png","p":"remake/pluck/Sitar_online.png","w":756,"h":1344,"b":968483},{"c":"pluck","t":"tumbi","f":"tumbi_online.png","p":"remake/pluck/tumbi_online.png","w":756,"h":1344,"b":541880},{"c":"pluck","t":"Ukulele","f":"Ukulele_online.png","p":"remake/pluck/Ukulele_online.png","w":832,"h":1248,"b":806547},{"c":"pluck","t":"zinfonia","f":"zinfonia_online.png","p":"remake/pluck/zinfonia_online.png","w":1344,"h":756,"b":569134},{"c":"pluck","t":"zinfoniaplayer","f":"zinfoniaplayer_online.png","p":"remake/pluck/zinfoniaplayer_online.png","w":864,"h":1152,"b":533897},{"c":"power","t":"power_cee_16a_1ph","f":"power_cee_16a_1ph_online.png","p":"remake/power/power_cee_16a_1ph_online.png","w":1152,"h":864,"b":489974},{"c":"power","t":"power_cee_32a_3ph","f":"power_cee_32a_3ph_online.png","p":"remake/power/power_cee_32a_3ph_online.png","w":1152,"h":864,"b":517791},{"c":"power","t":"power_cee_63a_3ph","f":"power_cee_63a_3ph_online.png","p":"remake/power/power_cee_63a_3ph_online.png","w":1152,"h":864,"b":574880},{"c":"power","t":"power_ch_230v_2","f":"power_ch_230v_2_online.png","p":"remake/power/power_ch_230v_2_online.png","w":1152,"h":864,"b":559512},{"c":"power","t":"power_cn_au_220v_2","f":"power_cn_au_220v_2_online.png","p":"remake/power/power_cn_au_220v_2_online.png","w":1152,"h":864,"b":544900},{"c":"power","t":"power_cn_au_220v_4","f":"power_cn_au_220v_4_online.png","p":"remake/power/power_cn_au_220v_4_online.png","w":1344,"h":756,"b":509363},{"c":"power","t":"power_distro_box","f":"power_distro_box_online.png","p":"remake/power/power_distro_box_online.png","w":1024,"h":1024,"b":829439},{"c":"power","t":"power_eu_230v_2","f":"power_eu_230v_2_online.png","p":"remake/power/power_eu_230v_2_online.png","w":1152,"h":864,"b":563570},{"c":"power","t":"power_eu_230v_4","f":"power_eu_230v_4_online.png","p":"remake/power/power_eu_230v_4_online.png","w":864,"h":1152,"b":684186},{"c":"power","t":"power_fr_230v_2","f":"power_fr_230v_2_online.png","p":"remake/power/power_fr_230v_2_online.png","w":1152,"h":864,"b":578991},{"c":"power","t":"power_in_za_230v_1","f":"power_in_za_230v_1_online.png","p":"remake/power/power_in_za_230v_1_online.png","w":1152,"h":864,"b":380542},{"c":"power","t":"power_it_230v_2","f":"power_it_230v_2_online.png","p":"remake/power/power_it_230v_2_online.png","w":1152,"h":864,"b":540491},{"c":"power","t":"power_jp_100v_2","f":"power_jp_100v_2_online.png","p":"remake/power/power_jp_100v_2_online.png","w":1152,"h":864,"b":540783},{"c":"power","t":"power_uk_230v_2","f":"power_uk_230v_2_online.png","p":"remake/power/power_uk_230v_2_online.png","w":1024,"h":1024,"b":337617},{"c":"power","t":"power_uk_230v_4","f":"power_uk_230v_4_online.png","p":"remake/power/power_uk_230v_4_online.png","w":1024,"h":1024,"b":533287},{"c":"power","t":"power_us_120v_2","f":"power_us_120v_2_online.png","p":"remake/power/power_us_120v_2_online.png","w":864,"h":1152,"b":626000},{"c":"power","t":"power_us_120v_4","f":"power_us_120v_4_online.png","p":"remake/power/power_us_120v_4_online.png","w":864,"h":1152,"b":738812},{"c":"power","t":"stage_power_strip","f":"stage_power_strip_online.png","p":"remake/power/stage_power_strip_online.png","w":1344,"h":756,"b":545532},{"c":"saxphone","t":"altosax","f":"altosax_online.png","p":"remake/saxphone/altosax_online.png","w":1041,"h":1851,"b":536236},{"c":"saxphone","t":"baritonesax","f":"baritonesax_online.png","p":"remake/saxphone/baritonesax_online.png","w":756,"h":1344,"b":688920},{"c":"saxphone","t":"sax","f":"sax_online.png","p":"remake/saxphone/sax_online.png","w":756,"h":1344,"b":411123},{"c":"saxphone","t":"saxman","f":"saxman_online.png","p":"remake/saxphone/saxman_online.png","w":864,"h":1152,"b":692607},{"c":"saxphone","t":"saxophonist","f":"saxophonist_online.png","p":"remake/saxphone/saxophonist_online.png","w":864,"h":1152,"b":263818},{"c":"saxphone","t":"sopranosax","f":"sopranosax_online.png","p":"remake/saxphone/sopranosax_online.png","w":756,"h":1344,"b":394148},{"c":"saxphone","t":"sopranosaxplayer","f":"sopranosaxplayer_online.png","p":"remake/saxphone/sopranosaxplayer_online.png","w":832,"h":1248,"b":389341},{"c":"seat","t":"barstool","f":"barstool_online.png","p":"remake/seat/barstool_online.png","w":864,"h":1152,"b":435410},{"c":"seat","t":"chair","f":"chair_online.png","p":"remake/seat/chair_online.png","w":864,"h":1152,"b":207809},{"c":"seat","t":"OrchSeat","f":"OrchSeat_online.png","p":"remake/seat/OrchSeat_online.png","w":1272,"h":1909,"b":752199},{"c":"seat","t":"pianobench","f":"pianobench_online.png","p":"remake/seat/pianobench_online.png","w":1344,"h":756,"b":425361},{"c":"seat","t":"sofa","f":"sofa_online.png","p":"remake/seat/sofa_online.png","w":1344,"h":756,"b":959883},{"c":"seat","t":"Stool","f":"Stool_online.png","p":"remake/seat/Stool_online.png","w":832,"h":1248,"b":266833},{"c":"singer","t":"singer","f":"singer_online.png","p":"remake/singer/singer_online.png","w":832,"h":1248,"b":339554},{"c":"speaker","t":"BoseB2","f":"BoseB2_online.png","p":"remake/speaker/BoseB2_online.png","w":832,"h":1248,"b":582270},{"c":"speaker","t":"BoseL1","f":"BoseL1_online.png","p":"remake/speaker/BoseL1_online.png","w":756,"h":1344,"b":307623},{"c":"speaker","t":"linearray","f":"linearray_online.png","p":"remake/speaker/linearray_online.png","w":1024,"h":1024,"b":828498},{"c":"speaker","t":"LowProfile","f":"LowProfile_online.png","p":"remake/speaker/LowProfile_online.png","w":1344,"h":756,"b":334617},{"c":"speaker","t":"sidefill","f":"sidefill_online.png","p":"remake/speaker/sidefill_online.png","w":1024,"h":1024,"b":611213},{"c":"speaker","t":"smallermains","f":"smallermains_online.png","p":"remake/speaker/smallermains_online.png","w":1026,"h":1369,"b":885683},{"c":"speaker","t":"speaknsubwstand","f":"speaknsubwstand_online.png","p":"remake/speaker/speaknsubwstand_online.png","w":832,"h":1248,"b":601736},{"c":"speaker","t":"speakwstand","f":"speakwstand_online.png","p":"remake/speaker/speakwstand_online.png","w":832,"h":1248,"b":439851},{"c":"speaker","t":"Subwoofer","f":"Subwoofer_online.png","p":"remake/speaker/Subwoofer_online.png","w":1024,"h":1024,"b":802774},{"c":"speaker","t":"the_speaker","f":"the_speaker_online.png","p":"remake/speaker/the_speaker_online.png","w":1024,"h":1024,"b":659597},{"c":"string","t":"cellist","f":"cellist_online.png","p":"remake/string/cellist_online.png","w":1024,"h":1024,"b":1062174},{"c":"string","t":"cello","f":"cello_online.png","p":"remake/string/cello_online.png","w":832,"h":1248,"b":882965},{"c":"string","t":"flute","f":"flute_online.png","p":"remake/string/flute_online.png","w":1344,"h":756,"b":146649},{"c":"string","t":"stringbass","f":"stringbass_online.png","p":"remake/string/stringbass_online.png","w":832,"h":1248,"b":690446},{"c":"string","t":"viola","f":"viola_online.png","p":"remake/string/viola_online.png","w":1024,"h":1024,"b":822542},{"c":"string","t":"Violin","f":"Violin_online.png","p":"remake/string/Violin_online.png","w":1152,"h":864,"b":878029},{"c":"string","t":"violinist","f":"violinist_online.png","p":"remake/string/violinist_online.png","w":1152,"h":864,"b":722840},{"c":"synth","t":"acid_bass_synth","f":"acid_bass_synth_online.png","p":"remake/synth/acid_bass_synth_online.png","w":1152,"h":864,"b":636753},{"c":"synth","t":"analog_mono_keyboard","f":"analog_mono_keyboard_online.png","p":"remake/synth/analog_mono_keyboard_online.png","w":1344,"h":756,"b":953720},{"c":"synth","t":"analog_poly_desktop","f":"analog_poly_desktop_online.png","p":"remake/synth/analog_poly_desktop_online.png","w":1344,"h":756,"b":686030},{"c":"synth","t":"analog_poly_synth_6","f":"analog_poly_synth_6_online.png","p":"remake/synth/analog_poly_synth_6_online.png","w":1344,"h":756,"b":830156},{"c":"synth","t":"analog_semi_modular","f":"analog_semi_modular_online.png","p":"remake/synth/analog_semi_modular_online.png","w":1152,"h":864,"b":624026},{"c":"synth","t":"classic_drum_machine_808","f":"classic_drum_machine_808_online.png","p":"remake/synth/classic_drum_machine_808_online.png","w":1152,"h":864,"b":841679},{"c":"synth","t":"classic_drum_machine_909","f":"classic_drum_machine_909_online.png","p":"remake/synth/classic_drum_machine_909_online.png","w":1152,"h":864,"b":631612},{"c":"synth","t":"digital_fm_synth","f":"digital_fm_synth_online.png","p":"remake/synth/digital_fm_synth_online.png","w":1344,"h":756,"b":718928},{"c":"synth","t":"DrumMachine","f":"DrumMachine_online.png","p":"remake/synth/DrumMachine_online.png","w":1024,"h":1024,"b":623070},{"c":"synth","t":"eurorack_case_6u","f":"eurorack_case_6u_online.png","p":"remake/synth/eurorack_case_6u_online.png","w":1344,"h":756,"b":1022484},{"c":"synth","t":"groovebox_sampler","f":"groovebox_sampler_online.png","p":"remake/synth/groovebox_sampler_online.png","w":1024,"h":1024,"b":484521},{"c":"synth","t":"guitarsynth","f":"guitarsynth_online.png","p":"remake/synth/guitarsynth_online.png","w":1344,"h":756,"b":727937},{"c":"synth","t":"hybrid_tabletop_synth","f":"hybrid_tabletop_synth_online.png","p":"remake/synth/hybrid_tabletop_synth_online.png","w":1152,"h":864,"b":637486},{"c":"synth","t":"midi_fader_controller","f":"midi_fader_controller_online.png","p":"remake/synth/midi_fader_controller_online.png","w":1152,"h":864,"b":641895},{"c":"synth","t":"midi_grid_controller","f":"midi_grid_controller_online.png","p":"remake/synth/midi_grid_controller_online.png","w":1024,"h":1024,"b":723206},{"c":"synth","t":"production_sampler","f":"production_sampler_online.png","p":"remake/synth/production_sampler_online.png","w":1152,"h":864,"b":543817},{"c":"synth","t":"step_sequencer","f":"step_sequencer_online.png","p":"remake/synth/step_sequencer_online.png","w":1344,"h":756,"b":624546},{"c":"synth","t":"vocoder_synth","f":"vocoder_synth_online.png","p":"remake/synth/vocoder_synth_online.png","w":1344,"h":756,"b":577269},{"c":"table","t":"Gobo","f":"Gobo_online.png","p":"remake/table/Gobo_online.png","w":1344,"h":756,"b":599065},{"c":"table","t":"Leslie","f":"Leslie_online.png","p":"remake/table/Leslie_online.png","w":1024,"h":1024,"b":940207},{"c":"table","t":"podium_mic","f":"podium_mic_online.png","p":"remake/table/podium_mic_online.png","w":1622,"h":1080,"b":1804018},{"c":"table","t":"podium","f":"podium_online.png","p":"remake/table/podium_online.png","w":1248,"h":832,"b":532088},{"c":"table","t":"rectable","f":"rectable_online.png","p":"remake/table/rectable_online.png","w":1344,"h":756,"b":387633},{"c":"table","t":"roundtable","f":"roundtable_online.png","p":"remake/table/roundtable_online.png","w":1024,"h":1024,"b":374795},{"c":"table","t":"Table","f":"Table_online.png","p":"remake/table/Table_online.png","w":1024,"h":1024,"b":531327},{"c":"table","t":"tamboradomenicana","f":"tamboradomenicana_online.png","p":"remake/table/tamboradomenicana_online.png","w":1152,"h":864,"b":607286},{"c":"table","t":"tamboralegre","f":"tamboralegre_online.png","p":"remake/table/tamboralegre_online.png","w":1024,"h":1024,"b":870194},{"c":"table","t":"Tamborim","f":"Tamborim_online.png","p":"remake/table/Tamborim_online.png","w":1248,"h":832,"b":291063},{"c":"table","t":"Tambourine","f":"Tambourine_online.png","p":"remake/table/Tambourine_online.png","w":1152,"h":864,"b":545037},{"c":"table","t":"tarabuka","f":"tarabuka_online.png","p":"remake/table/tarabuka_online.png","w":1024,"h":1024,"b":754422},{"c":"wind","t":"bagpipes","f":"bagpipes_online.png","p":"remake/wind/bagpipes_online.png","w":832,"h":1248,"b":302482},{"c":"wind","t":"bassclarinet","f":"bassclarinet_online.png","p":"remake/wind/bassclarinet_online.png","w":756,"h":1344,"b":319699},{"c":"wind","t":"Bassoon","f":"Bassoon_online.png","p":"remake/wind/Bassoon_online.png","w":756,"h":1344,"b":576534},{"c":"wind","t":"clarinet","f":"clarinet_online.png","p":"remake/wind/clarinet_online.png","w":756,"h":1344,"b":264321},{"c":"wind","t":"contrabassoon","f":"contrabassoon_online.png","p":"remake/wind/contrabassoon_online.png","w":832,"h":1248,"b":365004},{"c":"wind","t":"contraclarinet","f":"contraclarinet_online.png","p":"remake/wind/contraclarinet_online.png","w":756,"h":1344,"b":354993},{"c":"wind","t":"cornet","f":"cornet_online.png","p":"remake/wind/cornet_online.png","w":756,"h":1344,"b":497981},{"c":"wind","t":"EnglishHorn","f":"EnglishHorn_online.png","p":"remake/wind/EnglishHorn_online.png","w":756,"h":1344,"b":243328},{"c":"wind","t":"Euphonium","f":"Euphonium_online.png","p":"remake/wind/Euphonium_online.png","w":1024,"h":1024,"b":992880},{"c":"wind","t":"FrenchHorn","f":"FrenchHorn_online.png","p":"remake/wind/FrenchHorn_online.png","w":756,"h":1344,"b":640329},{"c":"wind","t":"Gajda","f":"Gajda_online.png","p":"remake/wind/Gajda_online.png","w":756,"h":1344,"b":628740},{"c":"wind","t":"harmonica","f":"harmonica_online.png","p":"remake/wind/harmonica_online.png","w":1344,"h":756,"b":451571},{"c":"wind","t":"kaval","f":"kaval_online.png","p":"remake/wind/kaval_online.png","w":756,"h":1344,"b":196734},{"c":"wind","t":"oboe","f":"oboe_online.png","p":"remake/wind/oboe_online.png","w":756,"h":1344,"b":278561},{"c":"wind","t":"ocarina","f":"ocarina_online.png","p":"remake/wind/ocarina_online.png","w":1152,"h":864,"b":404527},{"c":"wind","t":"piccolo","f":"piccolo_online.png","p":"remake/wind/piccolo_online.png","w":1344,"h":756,"b":246545},{"c":"wind","t":"piper","f":"piper_online.png","p":"remake/wind/piper_online.png","w":1152,"h":864,"b":567365},{"c":"wind","t":"recorder","f":"recorder_online.png","p":"remake/wind/recorder_online.png","w":756,"h":1344,"b":284937},{"c":"wind","t":"trombone","f":"trombone_online.png","p":"remake/wind/trombone_online.png","w":756,"h":1344,"b":177771},{"c":"wind","t":"trombonist","f":"trombonist_online.png","p":"remake/wind/trombonist_online.png","w":756,"h":1344,"b":479151},{"c":"wind","t":"trumpet","f":"trumpet_online.png","p":"remake/wind/trumpet_online.png","w":756,"h":1344,"b":466175},{"c":"wind","t":"trumpetplayer","f":"trumpetplayer_online.png","p":"remake/wind/trumpetplayer_online.png","w":832,"h":1248,"b":343535},{"c":"wind","t":"Tuba","f":"Tuba_online.png","p":"remake/wind/Tuba_online.png","w":1024,"h":1024,"b":731941}],"totalCount":454,"totalCategories":29,"totalBytes":247284944}</script>
+  <!-- __MANIFEST_END__ -->
+
+  <script>
+    (function () {
+      const I18N = {
+        en: {
+          navOpenSource: 'Open Source',
+          eyebrow: 'RS Live Technologies · Open-Source Asset Library',
+          heroTitle: 'StagePlot <em>Remastered.</em>',
+          heroLead: 'High-definition remastered and continuously expanded stage-plot assets in tribute to <strong>Albert Francis</strong>, creator of StagePlotPro (<a href="https://www.reddit.com/r/livesound/comments/1700war/is_stageplotpro_dead/" target="_blank" rel="noopener noreferrer">community tribute</a>). Built and maintained by <a href="https://rslive.tech/en/open-source" target="_blank" rel="noopener noreferrer">RS Live Technologies</a> under the MIT License.',
+          statAssets: 'assets',
+          statCats: 'categories',
+          statSize: 'raw PNG',
+          statLicense: 'commercial OK',
+          ctaDrawio: 'Draw.IO Packs',
+          categoriesLabel: 'Categories',
+          allCategories: 'All Assets',
+          allTitleHtml: 'All <em>Assets</em>',
+          searchPlaceholder: 'Search assets, filenames, or categories…',
+          surfPaper: 'Paper',
+          surfDark: 'Stage',
+          surfChecker: 'Grid',
+          sortName: 'Name A–Z',
+          sortCategory: 'Category',
+          sortSize: 'Size ↓',
+          emptyTitle: 'No matching assets',
+          emptyHint: 'Try a different keyword or reset the category filter.',
+          metaFolder: 'Folder',
+          metaFile: 'File',
+          metaDims: 'Dimensions',
+          metaSize: 'Size',
+          metaIndex: 'Index',
+          btnDownload: 'Download Full PNG',
+          btnCopyPath: 'Copy Relative Path',
+          copiedPath: 'Copied path: ',
+          shownFmt: (n, t) => `${n} / ${t} shown`,
+          footerOs: 'RS Live Open Source',
+          footerTribute: 'In Memory of Albert Francis',
+          footerLicense: 'MIT License',
+          osUrl: 'https://rslive.tech/en/open-source',
+        },
+        zh: {
+          navOpenSource: '开源项目',
+          eyebrow: 'RS Live Technologies · 开源舞台素材库',
+          heroTitle: 'StagePlot <em>高清重制</em>',
+          heroLead: '致敬与纪念 StagePlotPro 开发者 <strong>Albert Francis</strong>（<a href="https://www.reddit.com/r/livesound/comments/1700war/is_stageplotpro_dead/" target="_blank" rel="noopener noreferrer">社区讨论</a>），延续经典舞台平面图视觉风格并持续扩充现代器材。由 <a href="https://rslive.tech/zh-Hans/open-source" target="_blank" rel="noopener noreferrer">RS Live Technologies</a> 制作，基于 MIT 协议开源（允许商用）。',
+          statAssets: '张素材',
+          statCats: '个分类',
+          statSize: '原图体积',
+          statLicense: '允许商用',
+          ctaDrawio: 'Draw.IO 素材包',
+          categoriesLabel: '素材分类',
+          allCategories: '全部素材',
+          allTitleHtml: '全部 <em>素材</em>',
+          searchPlaceholder: '搜索素材名称、文件名或分类…',
+          surfPaper: '纸面',
+          surfDark: '暗场',
+          surfChecker: '网格',
+          sortName: '名称 A–Z',
+          sortCategory: '按分类',
+          sortSize: '体积 ↓',
+          emptyTitle: '没有找到匹配的素材',
+          emptyHint: '请尝试其他关键词，或切换回全部分类。',
+          metaFolder: '目录',
+          metaFile: '文件名',
+          metaDims: '分辨率',
+          metaSize: '文件大小',
+          metaIndex: '当前位置',
+          btnDownload: '下载高清 PNG 原图',
+          btnCopyPath: '复制相对路径',
+          copiedPath: '已复制路径：',
+          shownFmt: (n, t) => `显示 ${n} / ${t} 项`,
+          footerOs: 'RS Live 开源项目',
+          footerTribute: '纪念 Albert Francis',
+          footerLicense: 'MIT 协议',
+          osUrl: 'https://rslive.tech/zh-Hans/open-source',
+        },
+      };
+
+      const RELEASES_URL = 'https://github.com/rslivetech/StagePlot-Remake/releases/latest';
+
+      const manifestEl = document.getElementById('asset-manifest');
+      const manifest = manifestEl ? JSON.parse(manifestEl.textContent) : { categories: [], items: [], totalCount: 0, totalCategories: 0, totalBytes: 0 };
+      const catMap = Object.fromEntries(manifest.categories.map((c) => [c.id, c]));
+
+      let state = {
+        lang: localStorage.getItem('sp_lang') === 'zh' ? 'zh' : 'en',
+        theme: localStorage.getItem('sp_theme') === 'dark' ? 'dark' : 'light',
+        surface: localStorage.getItem('sp_surface') || 'paper',
+        cat: 'all',
+        query: '',
+        sort: 'name',
+        filtered: [],
+        modalIdx: -1,
+      };
+
+      function getReleasesUrl() {
+        return RELEASES_URL;
+      }
+
+      function fmtBytes(b) {
+        if (b >= 1024 * 1024) return (b / 1024 / 1024).toFixed(1) + ' MB';
+        return Math.round(b / 1024) + ' KB';
+      }
+
+      function applyTheme(theme) {
+        state.theme = theme;
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('sp_theme', theme);
+        const icon = document.getElementById('theme-icon');
+        if (theme === 'dark') {
+          icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+        } else {
+          icon.innerHTML = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';
+        }
+      }
+
+      function applySurface(surface) {
+        state.surface = surface;
+        document.documentElement.setAttribute('data-surface', surface);
+        document.getElementById('modal-stage').setAttribute('data-surface', surface);
+        localStorage.setItem('sp_surface', surface);
+        document.querySelectorAll('[data-surface-btn]').forEach((b) => {
+          b.setAttribute('aria-pressed', String(b.getAttribute('data-surface-btn') === surface));
+        });
+      }
+
+      function applyLang(lang) {
+        state.lang = lang;
+        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+        localStorage.setItem('sp_lang', lang);
+        const t = I18N[lang];
+        document.querySelectorAll('[data-lang-btn]').forEach((b) => {
+          b.setAttribute('aria-pressed', String(b.getAttribute('data-lang-btn') === lang));
+        });
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const k = el.getAttribute('data-i18n');
+          if (typeof t[k] === 'string') el.textContent = t[k];
+        });
+        document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+          const k = el.getAttribute('data-i18n-html');
+          if (typeof t[k] === 'string') el.innerHTML = t[k];
+        });
+        document.getElementById('search-input').placeholder = t.searchPlaceholder;
+        document.getElementById('nav-os-link').href = t.osUrl;
+        document.getElementById('footer-os-link').href = t.osUrl;
+        const relUrl = getReleasesUrl();
+        document.getElementById('cta-releases').href = relUrl;
+        document.getElementById('cta-releases-arrow').href = relUrl;
+
+        renderCategories();
+        renderGrid();
+        if (state.modalIdx >= 0) updateModal();
+      }
+
+      function renderStats() {
+        document.getElementById('stat-assets').textContent = manifest.totalCount;
+        document.getElementById('stat-cats').textContent = manifest.totalCategories;
+        document.getElementById('stat-size').textContent = (manifest.totalBytes / 1024 / 1024).toFixed(0) + ' MB';
+        document.getElementById('rail-total').textContent = manifest.totalCount;
+      }
+
+      function renderCategories() {
+        const t = I18N[state.lang];
+        const list = document.getElementById('cat-list');
+        const buttons = [
+          `<button type="button" class="cat-btn" data-cat="all" aria-pressed="${state.cat === 'all'}"><span>${t.allCategories}</span><span class="cat-count">${manifest.totalCount}</span></button>`,
+        ];
+        for (const c of manifest.categories) {
+          const label = state.lang === 'zh' ? c.zh : c.en;
+          buttons.push(
+            `<button type="button" class="cat-btn" data-cat="${c.id}" aria-pressed="${state.cat === c.id}"><span>${label}</span><span class="cat-count">${c.count}</span></button>`
+          );
+        }
+        list.innerHTML = buttons.join('');
+      }
+
+      function computeFiltered() {
+        const q = state.query.trim().toLowerCase();
+        let arr = manifest.items.filter((item) => {
+          if (state.cat !== 'all' && item.c !== state.cat) return false;
+          if (!q) return true;
+          const cm = catMap[item.c] || { en: '', zh: '' };
+          return (
+            item.t.toLowerCase().includes(q) ||
+            item.f.toLowerCase().includes(q) ||
+            item.c.toLowerCase().includes(q) ||
+            cm.en.toLowerCase().includes(q) ||
+            cm.zh.toLowerCase().includes(q)
+          );
+        });
+        if (state.sort === 'name') {
+          arr.sort((a, b) => a.t.toLowerCase().localeCompare(b.t.toLowerCase()));
+        } else if (state.sort === 'category') {
+          arr.sort((a, b) => a.c.localeCompare(b.c) || a.t.toLowerCase().localeCompare(b.t.toLowerCase()));
+        } else if (state.sort === 'size') {
+          arr.sort((a, b) => b.b - a.b);
+        }
+        state.filtered = arr;
+      }
+
+      function renderGrid() {
+        computeFiltered();
+        const t = I18N[state.lang];
+        const titleEl = document.getElementById('results-title');
+        if (state.cat === 'all') {
+          titleEl.innerHTML = t.allTitleHtml;
+        } else {
+          const cm = catMap[state.cat];
+          titleEl.innerHTML = cm ? `${state.lang === 'zh' ? cm.zh : cm.en} <em>(${state.cat})</em>` : state.cat;
+        }
+        document.getElementById('results-count').textContent = t.shownFmt(state.filtered.length, manifest.totalCount);
+
+        const grid = document.getElementById('asset-grid');
+        const empty = document.getElementById('empty-state');
+        if (!state.filtered.length) {
+          grid.innerHTML = '';
+          empty.classList.add('visible');
+          return;
+        }
+        empty.classList.remove('visible');
+
+        const frag = document.createDocumentFragment();
+        state.filtered.forEach((item, idx) => {
+          const cm = catMap[item.c];
+          const catLabel = cm ? (state.lang === 'zh' ? cm.zh : cm.en) : item.c;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'asset-card';
+          btn.setAttribute('data-idx', String(idx));
+
+          const stage = document.createElement('div');
+          stage.className = 'asset-stage';
+
+          const img = document.createElement('img');
+          img.src = item.th || item.p;
+          img.alt = item.t;
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          if (item.th) {
+            img.onerror = function () {
+              this.onerror = null;
+              this.src = item.p;
+            };
+          }
+          stage.appendChild(img);
+
+          const info = document.createElement('div');
+          info.className = 'asset-info';
+          info.innerHTML = `<div class="asset-name" title="${item.f}">${item.t}</div><div class="asset-sub"><span>${catLabel}</span><span>${item.w}×${item.h}</span></div>`;
+
+          btn.appendChild(stage);
+          btn.appendChild(info);
+          frag.appendChild(btn);
+        });
+        grid.innerHTML = '';
+        grid.appendChild(frag);
+      }
+
+      function openModal(idx) {
+        if (idx < 0 || idx >= state.filtered.length) return;
+        state.modalIdx = idx;
+        updateModal();
+        document.getElementById('modal-backdrop').classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        state.modalIdx = -1;
+        document.getElementById('modal-backdrop').classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      function updateModal() {
+        const item = state.filtered[state.modalIdx];
+        if (!item) return;
+        const cm = catMap[item.c];
+        document.getElementById('modal-cat').textContent = cm ? `${cm.en} · ${cm.zh}` : item.c;
+        document.getElementById('modal-title').textContent = item.t;
+        const img = document.getElementById('modal-img');
+        img.src = item.p;
+        img.alt = item.t;
+        document.getElementById('meta-folder').textContent = `remake/${item.c}/`;
+        document.getElementById('meta-file').textContent = item.f;
+        document.getElementById('meta-dims').textContent = `${item.w} × ${item.h} px`;
+        document.getElementById('meta-size').textContent = fmtBytes(item.b);
+        document.getElementById('meta-index').textContent = `${state.modalIdx + 1} / ${state.filtered.length}`;
+        const dl = document.getElementById('modal-download');
+        dl.href = item.p;
+        dl.download = item.f;
+      }
+
+      function stepModal(delta) {
+        if (state.modalIdx < 0 || !state.filtered.length) return;
+        state.modalIdx = (state.modalIdx + delta + state.filtered.length) % state.filtered.length;
+        updateModal();
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+      }
+
+      function copyText(text, msg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+        } else {
+          fallbackCopy(text, msg);
+        }
+      }
+      function fallbackCopy(text, msg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast(msg); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      // Wire events
+      window.addEventListener('scroll', () => {
+        document.getElementById('site-header').classList.toggle('is-scrolled', window.scrollY > 18);
+      }, { passive: true });
+
+      document.querySelectorAll('[data-lang-btn]').forEach((b) => {
+        b.addEventListener('click', () => applyLang(b.getAttribute('data-lang-btn')));
+      });
+
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+      });
+
+      document.querySelectorAll('[data-surface-btn]').forEach((b) => {
+        b.addEventListener('click', () => applySurface(b.getAttribute('data-surface-btn')));
+      });
+
+      document.getElementById('cat-list').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-cat]');
+        if (!btn) return;
+        state.cat = btn.getAttribute('data-cat');
+        document.querySelectorAll('[data-cat]').forEach((x) => {
+          x.setAttribute('aria-pressed', String(x === btn));
+        });
+        renderGrid();
+      });
+
+      const searchInput = document.getElementById('search-input');
+      const searchClear = document.getElementById('search-clear');
+      searchInput.addEventListener('input', () => {
+        state.query = searchInput.value;
+        searchClear.classList.toggle('visible', state.query.length > 0);
+        renderGrid();
+      });
+      searchClear.addEventListener('click', () => {
+        searchInput.value = '';
+        state.query = '';
+        searchClear.classList.remove('visible');
+        renderGrid();
+        searchInput.focus();
+      });
+
+      document.getElementById('sort-select').addEventListener('change', (e) => {
+        state.sort = e.target.value;
+        renderGrid();
+      });
+
+      document.getElementById('asset-grid').addEventListener('click', (e) => {
+        const card = e.target.closest('[data-idx]');
+        if (!card) return;
+        openModal(Number(card.getAttribute('data-idx')));
+      });
+
+      document.getElementById('modal-close').addEventListener('click', closeModal);
+      document.getElementById('modal-prev').addEventListener('click', () => stepModal(-1));
+      document.getElementById('modal-next').addEventListener('click', () => stepModal(1));
+      document.getElementById('modal-backdrop').addEventListener('click', (e) => {
+        if (e.target.id === 'modal-backdrop') closeModal();
+      });
+      document.getElementById('modal-copy-path').addEventListener('click', () => {
+        const item = state.filtered[state.modalIdx];
+        if (!item) return;
+        copyText(item.p, I18N[state.lang].copiedPath + item.p);
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (state.modalIdx < 0) return;
+        if (e.key === 'Escape') closeModal();
+        else if (e.key === 'ArrowLeft') stepModal(-1);
+        else if (e.key === 'ArrowRight') stepModal(1);
+      });
+
+      // Boot
+      renderStats();
+      applyTheme(state.theme);
+      applySurface(state.surface);
+      applyLang(state.lang);
+    })();
+  </script>
+</body>
+</html>

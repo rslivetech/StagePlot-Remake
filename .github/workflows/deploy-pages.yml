@@ -1,0 +1,61 @@
+name: Deploy Gallery to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'remake/**'
+      - 'index.html'
+      - '.github/scripts/build_pages.py'
+      - '.github/workflows/deploy-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Pillow
+        run: pip install --no-cache-dir pillow
+
+      - name: Build static gallery & WebP thumbnails
+        run: |
+          python .github/scripts/build_pages.py \
+            --remake-dir remake \
+            --html index.html \
+            --out-dir _site \
+            --thumb-size 420 \
+            --thumb-quality 80
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

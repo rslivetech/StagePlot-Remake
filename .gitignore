@@ -1,0 +1,34 @@
+# Local project archives, originals, dashboards, metadata, and helper scripts
+/doc/
+/scripts/
+/work/
+/src/
+/StagePlot-Remake-orginal/
+/review_dashboard.html
+/review_dashboard_standalone.html
+
+# Keep /remake strictly images-only
+/remake/**/*.json
+
+# Build and release packaging output
+/dist/
+/build/
+/_site/
+
+# Python and local tooling
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.cache/
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local secrets and machine-specific settings
+.env
+.env.*
+!.env.example
