@@ -116,21 +116,30 @@ def inject_manifest(html_path: Path, manifest: dict) -> None:
 
 
 def generate_thumbs(remake_dir: Path, thumbs_dir: Path, max_px: int, quality: int) -> int:
+    import os
+    from concurrent.futures import ThreadPoolExecutor
     from PIL import Image
 
     resampling = getattr(Image, "Resampling", Image).LANCZOS
-    count = 0
+    tasks: list[tuple[Path, Path]] = []
     for cat_dir in sorted(p for p in remake_dir.iterdir() if p.is_dir()):
         for png in sorted(cat_dir.glob("*.png"), key=lambda p: p.name.lower()):
             out_path = thumbs_dir / cat_dir.name / f"{png.stem}.webp"
             out_path.parent.mkdir(parents=True, exist_ok=True)
-            with Image.open(png) as im:
-                im = im.convert("RGBA")
-                if max(im.size) > max_px:
-                    im.thumbnail((max_px, max_px), resampling)
-                im.save(out_path, format="WEBP", quality=quality, method=5)
-            count += 1
-    return count
+            tasks.append((png, out_path))
+
+    def _one(pair: tuple[Path, Path]) -> None:
+        png, out_path = pair
+        with Image.open(png) as im:
+            im = im.convert("RGBA")
+            if max(im.size) > max_px:
+                im.thumbnail((max_px, max_px), resampling)
+            im.save(out_path, format="WEBP", quality=quality, method=4)
+
+    workers = max(2, min(8, os.cpu_count() or 4))
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        list(pool.map(_one, tasks))
+    return len(tasks)
 
 
 def parse_args() -> argparse.Namespace:

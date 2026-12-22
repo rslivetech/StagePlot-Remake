@@ -7,11 +7,14 @@ import argparse
 import base64
 import io
 import json
+import os
 import re
 import struct
 import subprocess
 import tempfile
+import time
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 CATEGORY_NAMES: dict[str, str] = {
@@ -75,27 +78,59 @@ def read_png_size(path: Path) -> tuple[int, int]:
     return struct.unpack(">II", header[16:24])
 
 
-def encode_image_pillow(path: Path, fmt: str, max_px: int, quality: int) -> tuple[bytes, int, int]:
+def encode_both_pillow(
+    path: Path,
+    webp_max_px: int,
+    webp_quality: int,
+    png_max_px: int,
+    build_png: bool,
+) -> tuple[str, dict, dict | None]:
+    """Decode each PNG once and emit both WebP and PNG mxlibrary entries."""
     from PIL import Image
 
-    with Image.open(path) as img:
-        img = img.convert("RGBA")
+    resampling = getattr(Image, "Resampling", Image).LANCZOS
+    title = clean_title(path.stem)
+
+    with Image.open(path) as src:
+        img = src.convert("RGBA")
         orig_w, orig_h = img.size
-        if max(orig_w, orig_h) > max_px:
-            resampling = getattr(Image, "Resampling", Image).LANCZOS
-            img.thumbnail((max_px, max_px), resampling)
-        buf = io.BytesIO()
-        if fmt == "webp":
-            img.save(buf, format="WEBP", quality=quality, method=6)
-        elif fmt == "png":
-            img.save(buf, format="PNG", optimize=True)
-        else:
-            raise ValueError(f"Unsupported format: {fmt}")
-        return buf.getvalue(), orig_w, orig_h
+        w, h = canvas_dimensions(orig_w, orig_h, DEFAULT_CANVAS_MAX)
+
+        # WebP variant (fast method=4; visually identical to method=6 and ~8x faster)
+        im_w = img
+        if max(orig_w, orig_h) > webp_max_px:
+            im_w = img.copy()
+            im_w.thumbnail((webp_max_px, webp_max_px), resampling)
+        buf_w = io.BytesIO()
+        im_w.save(buf_w, format="WEBP", quality=webp_quality, method=4)
+        webp_entry = {
+            "data": f"data:image/webp;base64,{base64.b64encode(buf_w.getvalue()).decode('ascii')}",
+            "w": w,
+            "h": h,
+            "title": title,
+            "aspect": "fixed",
+        }
+
+        png_entry = None
+        if build_png:
+            im_p = img
+            if max(orig_w, orig_h) > png_max_px:
+                im_p = img.copy()
+                im_p.thumbnail((png_max_px, png_max_px), resampling)
+            buf_p = io.BytesIO()
+            im_p.save(buf_p, format="PNG", compress_level=6)
+            png_entry = {
+                "data": f"data:image/png;base64,{base64.b64encode(buf_p.getvalue()).decode('ascii')}",
+                "w": w,
+                "h": h,
+                "title": title,
+                "aspect": "fixed",
+            }
+
+    return path.name, webp_entry, png_entry
 
 
-def encode_image_ffmpeg(path: Path, fmt: str, max_px: int, quality: int) -> tuple[bytes, int, int]:
-    orig_w, orig_h = read_png_size(path)
+def _encode_ffmpeg_one(path: Path, fmt: str, max_px: int, quality: int) -> bytes:
     ext = f".{fmt}"
     with tempfile.NamedTemporaryFile(suffix=ext, delete=False) as tmp:
         tmp_path = Path(tmp.name)
@@ -108,19 +143,50 @@ def encode_image_ffmpeg(path: Path, fmt: str, max_px: int, quality: int) -> tupl
                 "-c:v", "libwebp", "-q:v", str(quality),
                 str(tmp_path),
             ]
-        elif fmt == "png":
+        else:
             cmd = [
                 "ffmpeg", "-y", "-loglevel", "error",
                 "-i", str(path), "-vf", vf,
-                "-compression_level", "9",
+                "-compression_level", "6",
                 str(tmp_path),
             ]
-        else:
-            raise ValueError(f"Unsupported format: {fmt}")
         subprocess.run(cmd, check=True)
-        return tmp_path.read_bytes(), orig_w, orig_h
+        return tmp_path.read_bytes()
     finally:
         tmp_path.unlink(missing_ok=True)
+
+
+def encode_both_ffmpeg(
+    path: Path,
+    webp_max_px: int,
+    webp_quality: int,
+    png_max_px: int,
+    build_png: bool,
+) -> tuple[str, dict, dict | None]:
+    orig_w, orig_h = read_png_size(path)
+    w, h = canvas_dimensions(orig_w, orig_h, DEFAULT_CANVAS_MAX)
+    title = clean_title(path.stem)
+
+    webp_bytes = _encode_ffmpeg_one(path, "webp", webp_max_px, webp_quality)
+    webp_entry = {
+        "data": f"data:image/webp;base64,{base64.b64encode(webp_bytes).decode('ascii')}",
+        "w": w,
+        "h": h,
+        "title": title,
+        "aspect": "fixed",
+    }
+
+    png_entry = None
+    if build_png:
+        png_bytes = _encode_ffmpeg_one(path, "png", png_max_px, 0)
+        png_entry = {
+            "data": f"data:image/png;base64,{base64.b64encode(png_bytes).decode('ascii')}",
+            "w": w,
+            "h": h,
+            "title": title,
+            "aspect": "fixed",
+        }
+    return path.name, webp_entry, png_entry
 
 
 def write_mxlibrary(entries: list[dict], out_path: Path) -> None:
@@ -142,64 +208,12 @@ def build_readme(version: str, fmt: str, max_px: int, cat_count: int, asset_coun
     )
 
 
-def build_pack(
-    input_dir: Path,
-    lib_dir: Path,
-    zip_path: Path,
-    version: str,
-    fmt: str,
-    max_px: int,
-    quality: int,
-    backend: str,
-    include_combined: bool,
-) -> tuple[int, int]:
-    encoder = encode_image_pillow if backend == "pillow" else encode_image_ffmpeg
-    mime = "image/webp" if fmt == "webp" else "image/png"
-
-    categories = sorted(p for p in input_dir.iterdir() if p.is_dir())
-    all_entries: list[dict] = []
-    lib_files: list[Path] = []
-    cat_count = 0
-
-    for cat_dir in categories:
-        pngs = sorted(cat_dir.glob("*.png"), key=lambda p: p.name.lower())
-        if not pngs:
-            continue
-        cat_count += 1
-        display = category_display_name(cat_dir.name)
-        entries: list[dict] = []
-
-        for png in pngs:
-            raw_bytes, orig_w, orig_h = encoder(png, fmt, max_px, quality)
-            w, h = canvas_dimensions(orig_w, orig_h, DEFAULT_CANVAS_MAX)
-            b64 = base64.b64encode(raw_bytes).decode("ascii")
-            entry = {
-                "data": f"data:{mime};base64,{b64}",
-                "w": w,
-                "h": h,
-                "title": clean_title(png.stem),
-                "aspect": "fixed",
-            }
-            entries.append(entry)
-            all_entries.append(entry)
-
-        out_xml = lib_dir / f"{display}.xml"
-        write_mxlibrary(entries, out_xml)
-        lib_files.append(out_xml)
-
-    if include_combined and all_entries:
-        combined_xml = lib_dir / "StagePlot-Remake-All.xml"
-        write_mxlibrary(all_entries, combined_xml)
-        lib_files.append(combined_xml)
-
-    readme_text = build_readme(version, fmt, max_px, cat_count, len(all_entries))
+def package_zip(lib_files: list[Path], zip_path: Path, readme_text: str) -> None:
     zip_path.parent.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+    with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
         for xml_file in lib_files:
             zf.write(xml_file, arcname=xml_file.name)
         zf.writestr("README.txt", readme_text)
-
-    return cat_count, len(all_entries)
 
 
 def parse_args() -> argparse.Namespace:
@@ -211,6 +225,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--webp-max-size", type=int, default=512)
     p.add_argument("--webp-quality", type=int, default=85)
     p.add_argument("--png-max-size", type=int, default=384)
+    p.add_argument("--workers", type=int, default=0, help="Thread count (0 = auto).")
     p.add_argument("--skip-png", action="store_true", help="Only build the compact WebP draw.io library pack.")
     return p.parse_args()
 
@@ -226,45 +241,91 @@ def resolve_backend(requested: str) -> str:
 
 
 def main() -> None:
+    t0 = time.monotonic()
     args = parse_args()
     backend = resolve_backend(args.backend)
     input_dir = args.input_dir
     out_dir = args.output_dir
     version = args.version
+    build_png = not args.skip_png
+    workers = args.workers or max(2, min(8, os.cpu_count() or 4))
 
     if not input_dir.is_dir():
         raise SystemExit(f"Input directory not found: {input_dir}")
 
-    print(f"Using image backend: {backend}")
+    encoder = encode_both_pillow if backend == "pillow" else encode_both_ffmpeg
+    print(f"Using backend={backend}, workers={workers}, build_png={build_png}", flush=True)
+
+    categories = sorted(p for p in input_dir.iterdir() if p.is_dir())
+    webp_lib_dir = out_dir / "drawio-webp"
+    png_lib_dir = out_dir / "drawio-png"
+    webp_files: list[Path] = []
+    png_files: list[Path] = []
+    all_webp_entries: list[dict] = []
+    cat_count = 0
+    total_assets = 0
+
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for cat_dir in categories:
+            pngs = sorted(cat_dir.glob("*.png"), key=lambda p: p.name.lower())
+            if not pngs:
+                continue
+            cat_count += 1
+            display = category_display_name(cat_dir.name)
+            results = list(
+                pool.map(
+                    lambda p: encoder(p, args.webp_max_size, args.webp_quality, args.png_max_size, build_png),
+                    pngs,
+                )
+            )
+            results.sort(key=lambda r: r[0].lower())
+            webp_entries = [r[1] for r in results]
+            all_webp_entries.extend(webp_entries)
+            total_assets += len(webp_entries)
+
+            w_xml = webp_lib_dir / f"{display}.xml"
+            write_mxlibrary(webp_entries, w_xml)
+            webp_files.append(w_xml)
+
+            if build_png:
+                png_entries = [r[2] for r in results if r[2] is not None]
+                p_xml = png_lib_dir / f"{display}.xml"
+                write_mxlibrary(png_entries, p_xml)
+                png_files.append(p_xml)
+
+            print(f"  [{cat_count:02d}] {display}: {len(pngs)} assets ({time.monotonic() - t0:.1f}s)", flush=True)
+
+    if all_webp_entries:
+        combined_xml = webp_lib_dir / "StagePlot-Remake-All.xml"
+        write_mxlibrary(all_webp_entries, combined_xml)
+        webp_files.append(combined_xml)
 
     webp_zip = out_dir / f"StagePlot-Remake-drawio-webp-{version}.zip"
-    cats, assets = build_pack(
-        input_dir=input_dir,
-        lib_dir=out_dir / "drawio-webp",
-        zip_path=webp_zip,
-        version=version,
-        fmt="webp",
-        max_px=args.webp_max_size,
-        quality=args.webp_quality,
-        backend=backend,
-        include_combined=True,
+    package_zip(
+        webp_files,
+        webp_zip,
+        build_readme(version, "webp", args.webp_max_size, cat_count, total_assets),
     )
-    print(f"Built WebP pack: {webp_zip} ({webp_zip.stat().st_size / 1024 / 1024:.2f} MB) | {cats} categories, {assets} assets")
+    print(
+        f"Built WebP pack: {webp_zip} ({webp_zip.stat().st_size / 1024 / 1024:.2f} MB) "
+        f"| {cat_count} categories, {total_assets} assets",
+        flush=True,
+    )
 
-    if not args.skip_png:
+    if build_png:
         png_zip = out_dir / f"StagePlot-Remake-drawio-png-{version}.zip"
-        cats_p, assets_p = build_pack(
-            input_dir=input_dir,
-            lib_dir=out_dir / "drawio-png",
-            zip_path=png_zip,
-            version=version,
-            fmt="png",
-            max_px=args.png_max_size,
-            quality=0,
-            backend=backend,
-            include_combined=False,
+        package_zip(
+            png_files,
+            png_zip,
+            build_readme(version, "png", args.png_max_size, cat_count, total_assets),
         )
-        print(f"Built PNG pack:  {png_zip} ({png_zip.stat().st_size / 1024 / 1024:.2f} MB) | {cats_p} categories, {assets_p} assets")
+        print(
+            f"Built PNG pack:  {png_zip} ({png_zip.stat().st_size / 1024 / 1024:.2f} MB) "
+            f"| {cat_count} categories, {total_assets} assets",
+            flush=True,
+        )
+
+    print(f"Done in {time.monotonic() - t0:.1f}s.", flush=True)
 
 
 if __name__ == "__main__":
