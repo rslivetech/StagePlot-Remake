@@ -1449,6 +1449,10 @@
         return enName.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '') + '.xml';
       }
 
+      function previewFilename(enName) {
+        return enName.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '') + '.png';
+      }
+
       function getClibsUrl() {
         const parts = manifest.categories.map((c) => {
           const rawUrl = `${PAGES_BASE_URL}/drawio/${libraryFilename(c.en)}`;
@@ -1463,8 +1467,10 @@
             title: { main: 'StagePlot-Remake' },
             entries: manifest.categories.map((c) => {
               const rawUrl = `${PAGES_BASE_URL}/drawio/${libraryFilename(c.en)}`;
+              const previewUrl = `${PAGES_BASE_URL}/drawio/previews/${previewFilename(c.en)}`;
               return {
                 id: `stageplot.${c.id}`,
+                preview: previewUrl,
                 title: { main: c.en },
                 libs: [{
                   title: { main: c.en },

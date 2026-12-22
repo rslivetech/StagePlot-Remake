@@ -64,6 +64,11 @@ def library_filename(en_name: str) -> str:
     return f"{slug}.xml"
 
 
+def preview_filename(en_name: str) -> str:
+    slug = re.sub(r"[^A-Za-z0-9]+", "-", en_name).strip("-")
+    return f"{slug}.png"
+
+
 def canvas_dimensions(width: int, height: int, max_dim: int = DEFAULT_CANVAS_MAX) -> tuple[int, int]:
     if width <= 0 or height <= 0:
         return (max_dim, max_dim)
@@ -80,15 +85,18 @@ def read_png_size(path: Path) -> tuple[int, int]:
 
 
 def build_drawio_urls(categories: list[dict], base_url: str = PAGES_BASE_URL) -> tuple[str, dict]:
-    """Build one-click draw.io web ?clibs= URL and Extras->Configuration JSON."""
+    """Build one-click draw.io web ?clibs= URL and Settings->Configuration JSON."""
     clibs_parts = []
     entries = []
+    root = base_url.rstrip("/")
     for cat in categories:
         filename = library_filename(cat["en"])
-        raw_url = f"{base_url.rstrip('/')}/drawio/{quote(filename)}"
+        raw_url = f"{root}/drawio/{quote(filename)}"
+        preview_url = f"{root}/drawio/previews/{quote(preview_filename(cat['en']))}"
         clibs_parts.append(f"U{quote(raw_url, safe='')}")
         entries.append({
             "id": f"stageplot.{cat['id']}",
+            "preview": preview_url,
             "title": {"main": cat["en"]},
             "libs": [{
                 "title": {"main": cat["en"]},
@@ -163,6 +171,60 @@ def inject_manifest(html_path: Path, manifest: dict) -> None:
     html_path.write_text(updated, encoding="utf-8")
 
 
+def render_category_preview(images: list, out_path: Path, resampling) -> None:
+    """Render a transparent PNG contact sheet preview for draw.io's More Shapes dialog."""
+    from PIL import Image
+
+    if not images:
+        return
+
+    # Evenly sample up to 24 representative icons so large categories stay crisp
+    max_items = 24
+    if len(images) > max_items:
+        idxs = [round(i * (len(images) - 1) / (max_items - 1)) for i in range(max_items)]
+        chosen = [images[i] for i in idxs]
+    else:
+        chosen = images
+
+    n = len(chosen)
+    if n == 1:
+        cols, rows, width, height = 1, 1, 480, 240
+    elif n <= 4:
+        cols, rows, width, height = n, 1, 800, 240
+    elif n <= 6:
+        cols, rows, width, height = n, 1, 960, 220
+    elif n <= 12:
+        cols, rows, width, height = 6, 2, 960, 360
+    elif n <= 18:
+        cols, rows, width, height = 6, 3, 960, 480
+    else:
+        cols, rows, width, height = 8, 3, 960, 400
+
+    margin_x, margin_y = 24, 18
+    gap_x, gap_y = 14, 14
+    cell_w = max(1, (width - 2 * margin_x - (cols - 1) * gap_x) // cols)
+    cell_h = max(1, (height - 2 * margin_y - (rows - 1) * gap_y) // rows)
+
+    canvas = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    for i, im in enumerate(chosen):
+        r, c = divmod(i, cols)
+        # Center incomplete last row horizontally for balanced composition
+        items_in_row = min(cols, n - r * cols)
+        row_total_w = items_in_row * cell_w + (items_in_row - 1) * gap_x
+        row_start_x = (width - row_total_w) // 2
+        x0 = row_start_x + c * (cell_w + gap_x)
+        y0 = margin_y + r * (cell_h + gap_y)
+
+        tile = im.copy()
+        tile.thumbnail((cell_w, cell_h), resampling)
+        px = x0 + (cell_w - tile.width) // 2
+        py = y0 + (cell_h - tile.height) // 2
+        canvas.alpha_composite(tile, (px, py))
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    canvas.save(out_path, format="PNG", compress_level=6)
+
+
 def generate_thumbs_and_drawio(
     remake_dir: Path,
     thumbs_dir: Path,
@@ -172,18 +234,20 @@ def generate_thumbs_and_drawio(
     drawio_max_px: int = 512,
     drawio_quality: int = 85,
 ) -> tuple[int, int]:
-    """Decode each PNG once to generate both gallery WebP thumbnails and draw.io XML libraries."""
+    """Decode each PNG once to generate gallery WebP thumbnails, draw.io XML libraries, and preview PNGs."""
     from PIL import Image
 
     t0 = time.monotonic()
     resampling = getattr(Image, "Resampling", Image).LANCZOS
     workers = max(2, min(8, os.cpu_count() or 4))
     drawio_dir.mkdir(parents=True, exist_ok=True)
+    previews_dir = drawio_dir / "previews"
+    previews_dir.mkdir(parents=True, exist_ok=True)
     cat_dirs = sorted(p for p in remake_dir.iterdir() if p.is_dir())
     thumb_total = 0
     lib_total = 0
 
-    def _process_one(args_tuple: tuple[Path, Path]) -> tuple[str, dict]:
+    def _process_one(args_tuple: tuple[Path, Path]) -> tuple[str, dict, Image.Image]:
         png, out_thumb = args_tuple
         with Image.open(png) as src:
             img = src.convert("RGBA")
@@ -213,7 +277,12 @@ def generate_thumbs_and_drawio(
                 im_th.thumbnail((thumb_max_px, thumb_max_px), resampling)
             im_th.save(out_thumb, format="WEBP", quality=thumb_quality, method=4)
 
-        return png.name, entry
+            # Keep a compact copy (max 240px) for the More Shapes preview contact sheet
+            im_prev = im_th.copy()
+            if max(im_prev.size) > 240:
+                im_prev.thumbnail((240, 240), resampling)
+
+        return png.name, entry, im_prev
 
     with ThreadPoolExecutor(max_workers=workers) as pool:
         for cat_dir in cat_dirs:
@@ -228,11 +297,13 @@ def generate_thumbs_and_drawio(
             results = list(pool.map(_process_one, tasks))
             results.sort(key=lambda r: r[0].lower())
             entries = [r[1] for r in results]
+            preview_imgs = [r[2] for r in results]
 
             payload = json.dumps(entries, ensure_ascii=False, separators=(",", ":"))
             (drawio_dir / library_filename(en_name)).write_text(
                 f"<mxlibrary>{payload}</mxlibrary>\n", encoding="utf-8"
             )
+            render_category_preview(preview_imgs, previews_dir / preview_filename(en_name), resampling)
             thumb_total += len(pngs)
             lib_total += 1
             print(f"  [{lib_total:02d}] {en_name}: {len(pngs)} assets ({time.monotonic() - t0:.1f}s)", flush=True)

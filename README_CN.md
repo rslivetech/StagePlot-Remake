@@ -83,6 +83,7 @@
       "entries": [
         {
           "id": "stageplot.agt",
+          "preview": "https://rslivetech.github.io/StagePlot-Remake/drawio/previews/Acoustic-Guitar.png",
           "title": {
             "main": "Acoustic Guitar"
           },
@@ -97,6 +98,7 @@
         },
         {
           "id": "stageplot.artist",
+          "preview": "https://rslivetech.github.io/StagePlot-Remake/drawio/previews/Artists-and-Musicians.png",
           "title": {
             "main": "Artists and Musicians"
           },
@@ -111,6 +113,7 @@
         },
         {
           "id": "stageplot.bass",
+          "preview": "https://rslivetech.github.io/StagePlot-Remake/drawio/previews/Bass-and-Amps.png",
           "title": {
             "main": "Bass and Amps"
           },
@@ -125,6 +128,7 @@
         },
         {
           "id": "stageplot.choir",
+          "preview": "https://rslivetech.github.io/StagePlot-Remake/drawio/previews/Choir-and-Risers.png",
           "title": {
             "main": "Choir and Risers"
           },
@@ -139,6 +143,7 @@
         },
         {
           "id": "stageplot.device",
+          "preview": "https://rslivetech.github.io/StagePlot-Remake/drawio/previews/Devices-and-FX.png",
           "title": {
             "main": "Devices and FX"
           },
@@ -153,6 +158,7 @@
         },
         {
           "id": "stageplot.dj",
+          "preview": "https://rslivetech.github.io/StagePlot-Remake/drawio/previews/DJ-Gear.png",
           "title": {
             "main": "DJ Gear"
           },
@@ -167,6 +173,7 @@
         },
         {
           "id": "stageplot.drum",
+          "preview": "https://rslivetech.github.io/StagePlot-Remake/drawio/previews/Drums-and-Kits.png",
           "title": {
             "main": "Drums and Kits"
           },
@@ -181,6 +188,7 @@
         },
         {
           "id": "stageplot.egt",
+          "preview": "https://rslivetech.github.io/StagePlot-Remake/drawio/previews/Electric-Guitar-and-Amps.png",
           "title": {
             "main": "Electric Guitar and Amps"
           },
@@ -195,6 +203,7 @@
         },
         {
           "id": "stageplot.equipment",
+          "preview": "https://rslivetech.github.io/StagePlot-Remake/drawio/previews/Stage-Equipment-and-Racks.png",
           "title": {
             "main": "Stage Equipment and Racks"
           },
@@ -209,6 +218,7 @@
         },
         {
           "id": "stageplot.gt_stand",
+          "preview": "https://rslivetech.github.io/StagePlot-Remake/drawio/previews/Guitar-Stands.png",
           "title": {
             "main": "Guitar Stands"
           },
@@ -223,6 +233,7 @@
         },
         {
           "id": "stageplot.io",
+          "preview": "https://rslivetech.github.io/StagePlot-Remake/drawio/previews/IO-Cables-and-Connectors.png",
           "title": {
             "main": "IO, Cables and Connectors"
           },
@@ -237,6 +248,7 @@
         },
         {
           "id": "stageplot.keyborad",
+          "preview": "https://rslivetech.github.io/StagePlot-Remake/drawio/previews/Keyboards-and-Organs.png",
           "title": {
             "main": "Keyboards and Organs"
           },
@@ -251,6 +263,7 @@
         },
         {
           "id": "stageplot.mic",
+          "preview": "https://rslivetech.github.io/StagePlot-Remake/drawio/previews/Microphones.png",
           "title": {
             "main": "Microphones"
           },
@@ -265,6 +278,7 @@
         },
         {
           "id": "stageplot.mic_stand",
+          "preview": "https://rslivetech.github.io/StagePlot-Remake/drawio/previews/Mic-Stands.png",
           "title": {
             "main": "Mic Stands"
           },
@@ -279,6 +293,7 @@
         },
         {
           "id": "stageplot.monitor",
+          "preview": "https://rslivetech.github.io/StagePlot-Remake/drawio/previews/Stage-Monitors-and-IEM.png",
           "title": {
             "main": "Stage Monitors and IEM"
           },
@@ -293,6 +308,7 @@
         },
         {
           "id": "stageplot.music_stand",
+          "preview": "https://rslivetech.github.io/StagePlot-Remake/drawio/previews/Music-Stands.png",
           "title": {
             "main": "Music Stands"
           },
@@ -307,6 +323,7 @@
         },
         {
           "id": "stageplot.pedal",
+          "preview": "https://rslivetech.github.io/StagePlot-Remake/drawio/previews/Effect-Pedals.png",
           "title": {
             "main": "Effect Pedals"
           },
@@ -321,6 +338,7 @@
         },
         {
           "id": "stageplot.percussion",
+          "preview": "https://rslivetech.github.io/StagePlot-Remake/drawio/previews/Percussion.png",
           "title": {
             "main": "Percussion"
           },
@@ -335,6 +353,7 @@
         },
         {
           "id": "stageplot.piano",
+          "preview": "https://rslivetech.github.io/StagePlot-Remake/drawio/previews/Pianos.png",
           "title": {
             "main": "Pianos"
           },
@@ -349,6 +368,7 @@
         },
         {
           "id": "stageplot.pluck",
+          "preview": "https://rslivetech.github.io/StagePlot-Remake/drawio/previews/Plucked-Strings.png",
           "title": {
             "main": "Plucked Strings"
           },
@@ -363,6 +383,7 @@
         },
         {
           "id": "stageplot.power",
+          "preview": "https://rslivetech.github.io/StagePlot-Remake/drawio/previews/Power-and-Distro.png",
           "title": {
             "main": "Power and Distro"
           },
@@ -377,6 +398,7 @@
         },
         {
           "id": "stageplot.saxphone",
+          "preview": "https://rslivetech.github.io/StagePlot-Remake/drawio/previews/Saxophones.png",
           "title": {
             "main": "Saxophones"
           },
@@ -391,6 +413,7 @@
         },
         {
           "id": "stageplot.seat",
+          "preview": "https://rslivetech.github.io/StagePlot-Remake/drawio/previews/Seats-and-Stools.png",
           "title": {
             "main": "Seats and Stools"
           },
@@ -405,6 +428,7 @@
         },
         {
           "id": "stageplot.singer",
+          "preview": "https://rslivetech.github.io/StagePlot-Remake/drawio/previews/Singers.png",
           "title": {
             "main": "Singers"
           },
@@ -419,6 +443,7 @@
         },
         {
           "id": "stageplot.speaker",
+          "preview": "https://rslivetech.github.io/StagePlot-Remake/drawio/previews/PA-Speakers.png",
           "title": {
             "main": "PA Speakers"
           },
@@ -433,6 +458,7 @@
         },
         {
           "id": "stageplot.string",
+          "preview": "https://rslivetech.github.io/StagePlot-Remake/drawio/previews/Bowed-Strings.png",
           "title": {
             "main": "Bowed Strings"
           },
@@ -447,6 +473,7 @@
         },
         {
           "id": "stageplot.synth",
+          "preview": "https://rslivetech.github.io/StagePlot-Remake/drawio/previews/Synthesizers.png",
           "title": {
             "main": "Synthesizers"
           },
@@ -461,6 +488,7 @@
         },
         {
           "id": "stageplot.table",
+          "preview": "https://rslivetech.github.io/StagePlot-Remake/drawio/previews/Tables-and-Platforms.png",
           "title": {
             "main": "Tables and Platforms"
           },
@@ -475,6 +503,7 @@
         },
         {
           "id": "stageplot.wind",
+          "preview": "https://rslivetech.github.io/StagePlot-Remake/drawio/previews/Wind-Instruments.png",
           "title": {
             "main": "Wind Instruments"
           },
