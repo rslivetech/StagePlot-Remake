@@ -395,20 +395,6 @@
       transition: background 240ms ease, transform 320ms var(--ease-editorial);
     }
     .split-cta-pill:hover { background: var(--cobalt); transform: translateY(-1px); }
-    .split-cta-arrow {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
-      background: var(--terracotta);
-      color: #FAF7F1;
-      text-decoration: none;
-      box-shadow: 0 10px 24px -8px rgba(200, 90, 63, 0.55);
-      transition: background 240ms ease, transform 320ms var(--ease-editorial);
-    }
-    .split-cta-arrow:hover { background: var(--terracotta-deep); transform: translate(1px, -1px); }
     .cta-ghost-btn {
       display: inline-flex;
       align-items: center;
@@ -1155,12 +1141,7 @@
         </div>
 
         <div class="hero-cta-group">
-          <div class="split-cta">
-            <a href="https://app.diagrams.net/" id="cta-drawio-web" class="split-cta-pill" target="_blank" rel="noopener noreferrer" data-i18n="ctaDrawioWeb">Open in draw.io</a>
-            <a href="https://app.diagrams.net/" id="cta-drawio-web-arrow" class="split-cta-arrow" target="_blank" rel="noopener noreferrer" aria-label="Open all 29 categories in draw.io">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-            </a>
-          </div>
+          <a href="https://app.diagrams.net/" id="cta-drawio-web" class="split-cta-pill" target="_blank" rel="noopener noreferrer" data-i18n="ctaDrawioWeb">Open in draw.io</a>
           <button type="button" id="btn-open-drawio-modal" class="cta-ghost-btn">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
             <span data-i18n="ctaDesktopConfig">Desktop Config</span>
@@ -1316,7 +1297,7 @@
       <div class="sync-section">
         <div class="sync-section-head">
           <h4 class="sync-section-title" data-i18n="syncM2Title">Method 2: Configuration Sync</h4>
-          <span class="sync-badge" data-i18n="syncM2Badge">Desktop &amp; Auto-Update</span>
+          <span class="sync-badge" data-i18n="syncM2Badge">Web &amp; Desktop · Auto-Update</span>
         </div>
         <ol class="sync-steps" data-i18n-html="syncM2Steps">
           <li>Open draw.io and go to <strong>Extras → Configuration...</strong></li>
@@ -1385,7 +1366,7 @@
           syncOpenWeb: 'Open All 29 Categories',
           syncCopyWebLink: 'Copy Web Link',
           syncM2Title: 'Method 2: Configuration Sync',
-          syncM2Badge: 'Desktop & Auto-Update',
+          syncM2Badge: 'Web & Desktop · Auto-Update',
           syncM2Steps: '<li>Open draw.io and go to <strong>Extras → Configuration...</strong></li><li>Paste the JSON below (or merge <code>"libraries"</code> into your existing config) and click <strong>Apply</strong>.</li><li>Restart/reload draw.io, then enable categories under <strong>+ More Shapes... → StagePlot-Remake</strong>.</li>',
           syncCopyJson: 'Copy Config JSON',
           syncDownloadJson: 'Download drawio-config.json',
@@ -1439,7 +1420,7 @@
           syncOpenWeb: '打开全部 29 个分类',
           syncCopyWebLink: '复制网页版链接',
           syncM2Title: '方式二：配置同步',
-          syncM2Badge: '桌面端 / 自动更新',
+          syncM2Badge: '网页版 / 桌面端 · 自动更新',
           syncM2Steps: '<li>打开 draw.io，进入 <strong>其他 (Extras) → 配置 (Configuration...)</strong>。</li><li>粘贴下方 JSON（如已有自定义配置请合并 <code>"libraries"</code> 项），点击 <strong>应用 (Apply)</strong>。</li><li>重启/刷新 draw.io，在左侧栏底部 <strong>+ 更多图形 → StagePlot-Remake</strong> 中勾选所需分类。</li>',
           syncCopyJson: '复制配置 JSON',
           syncDownloadJson: '下载 drawio-config.json',
@@ -1558,7 +1539,6 @@
         document.getElementById('nav-os-link').href = t.osUrl;
         document.getElementById('footer-os-link').href = t.osUrl;
         document.getElementById('cta-drawio-web').href = clibsUrl;
-        document.getElementById('cta-drawio-web-arrow').href = clibsUrl;
         document.getElementById('sync-open-web').href = clibsUrl;
         document.getElementById('sync-download-json').href = drawioConfigUrl;
 

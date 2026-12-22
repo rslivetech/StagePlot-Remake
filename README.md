@@ -61,7 +61,7 @@ Click the link below to open **app.diagrams.net** with all **29 collapsible cate
 
 *Tip: You can also launch this link or copy the desktop config from the **[Online Gallery](https://rslivetech.github.io/StagePlot-Remake/)**.*
 
-### Method 2 (Desktop & Auto-Update): Configuration Sync
+### Method 2 (Web & Desktop · Auto-Update): Configuration Sync
 
 Add all 29 categories permanently under a dedicated **`StagePlot-Remake`** group inside **More Shapes**, automatically synced with the latest published libraries on GitHub Pages (works in both draw.io Desktop and Web):
 

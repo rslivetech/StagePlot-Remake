@@ -61,7 +61,7 @@
 
 *提示：你也可以在 **[在线预览图库](https://rslivetech.github.io/StagePlot-Remake/)** 中一键打开该链接，或直接复制桌面端配置 JSON。*
 
-### 方式二（桌面端 / 自动更新）：配置同步
+### 方式二（网页版 / 桌面端 · 自动更新）：配置同步
 
 将全部 29 个分类永久添加到 draw.io 的 **更多图形 (More Shapes)** 菜单下的独立 **`StagePlot-Remake`** 分组中，并自动与 GitHub Pages 上最新发布的素材库保持同步（桌面版与网页版均适用）：
 
